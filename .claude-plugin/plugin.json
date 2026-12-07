@@ -3,7 +3,7 @@
   "displayName": "Mixar",
   "icon": "./assets/icon.png",
   "version": "0.1.0",
-  "description": "Build, edit, texture, rig, render and export 3D scenes and game-ready assets in the Mixar desktop app from Claude Code. Starts the MCP server that Mixar installs for the signed-in user and adds a Mixar workflow skill. Requires the Mixar desktop app on the same computer, signed in with Connect MCP turned on.",
+  "description": "Build, inspect, render and export 3D scenes in the signed-in Mixar desktop app with Connect MCP enabled. The plugin runs Python inside Mixar with your account’s privileges. Claude asks before running a script, overwriting a file or spending Mixar credits.",
   "author": {
     "name": "Mixar",
     "email": "support@mixar.app",
