@@ -1,6 +1,6 @@
 # Mixar for Claude
 
-Connect Claude to [Mixar](https://www.mixar.app), the AI-native 3D editor built on Blender. With this plugin Claude can read and edit the 3D scene open in the Mixar desktop app, build objects step by step, apply realistic materials, generate 3D models, textures, rigs and animation, render previews and turntables, and export game-ready assets for Unity, Unreal and Godot.
+Connect Claude to the scene open in the Mixar desktop app. Inspect objects, model with Python, edit shader nodes and armatures, render previews, and export assets for Unity, Unreal or Godot. Python scripts run inside Mixar with your account’s privileges. Claude asks before running a script, overwriting a file or spending Mixar credits.
 
 The plugin has two parts:
 
@@ -15,7 +15,7 @@ The plugin has two parts:
 
 You do not need a Mixar API key, a token or a separate Python or Node.js installation. The launcher runs on the Python that ships inside Mixar.
 
-Use the [latest Mixar desktop release](https://github.com/Mixar-AI/mixar-app/releases/latest). The plugin starts the launcher provided by your installed copy of Mixar and checks for the `hide_media_generation` capability. The first public installer with this capability was 4.4.7. Updating Mixar and opening it once refreshes the launcher. See the [verification results](VERIFICATION.md) for platform coverage.
+Version 0.2.0 requires the matching Mixar desktop release and backend deployment. The plugin checks for `claude_scene_tools_v1` in the installed connector record and requests that mode at startup. On December 7 the companion builds passed local end-to-end testing. The previously released connector advertised only `hide_media_generation`, and the plugin refused to start with it. See the [verification results](VERIFICATION.md).
 
 ## Set up
 
@@ -33,17 +33,16 @@ If you added Mixar to Claude Code by hand before, remove that entry (`claude mcp
 - "Check whether Mixar is connected and summarize the current scene without changing it."
 - "In a new scene tab, model a one-metre low-poly wooden crate with scripts, check its size and show me a preview."
 - "Export the crate for Godot as a GLB to my Downloads folder and tell me whether the export verification passed."
-- "Show me my Mixar credit balance and the options for turning a reference image into a 3D model. Don't generate anything yet."
+- "Inspect the crate’s UV map and tell me which faces need attention."
 
 ## What Claude can do with it
 
 | Area | Tools |
 |------|-------|
-| Readiness and guidance | `mixar_status`, `mixar_ui_context`, `mixar_guide`, `search_documentation` |
+| Readiness | `mixar_status`, `mixar_ui_context` |
 | Read the scene | `scene_overview`, `scene_hierarchy`, `get_object_details`, `inspect_geometry` |
 | Build | `execute_bpy_script`, `move_groups`, `place_camera` |
-| 3D generation | `get_generation_params`, `enqueue_generation`, `get_all_queue_status`, `poll_generation` |
-| Assets and materials | `search_asset_library`, `list_terrain_assets`, `create_layered_material` |
+| Assets and materials | `search_asset_library`, `list_terrain_assets`, `get_paint_layer_stack`, `set_paint_layer_parameters` |
 | Verify | `render_viewport`, `view_image`, `inspect_uv_map`, `inspect_mesh_seams` |
 | Deliver | `export_scene` (`unreal`, `unity`, `godot`, `web`, `ar` and `print` presets), `export_asset`, `render_scene_image`, `render_scene_video` |
 | Scene tabs and projects | `mixar_scene_new`, `mixar_scenes`, `mixar_scene_switch`, `mixar_scene_close`, `mixar_projects`, `mixar_project_open` |
@@ -59,11 +58,9 @@ Read this before installing.
 - **Runs Python inside Mixar.** `execute_bpy_script` and other scene tools run Python in the Mixar process with your user account's privileges. Mixar blocks some modules in these scripts, but a loopback connection is not a security sandbox.
 - **Can start Mixar.** A tool call made while Mixar is closed may open the installed Mixar app, and Mixar stays open after Claude exits. Listing tools never starts Mixar.
 - **Talks to Mixar over loopback, and Mixar talks to its backend.** The launcher connects to the desktop app on `127.0.0.1` with a per-launch token. The desktop app forwards tool calls to Mixar's backend (`api.mixar.app`) under your signed-in account.
-- **Sends generation inputs to AI providers.** For an AI generation, Mixar's backend passes the prompt, reference images and relevant scene context to the provider that runs the chosen model (see the Privacy Policy section below).
-- **Leaves out AI image and video generation.** Both launcher scripts set `MIXAR_MCP_HIDE_MEDIA_GENERATION=1` for the server. Mixar then leaves AI image and video generation out of the tools, descriptions and guide it gives Claude, does not offer the tool that clicks in Mixar's interface, and refuses those jobs even when a script asks for them. 3D generation stays available. With a Mixar version that cannot do this, the plugin refuses to start and asks you to update Mixar.
-- **Spends Mixar credits.** AI generation jobs and `create_layered_material` cost Mixar credits from your account; every other tool is free. `mixar_tool_quote` gives the current price before a call. The plugin cannot buy credits or change a subscription.
+- **AI generation is disabled for Claude.** The required mode excludes AI jobs for models, textures, materials, rigs, images and video, including jobs requested by scene scripts. Existing assets, procedural scene edits and native still or animation renders are supported.
+- **Credit quotes.** `mixar_tool_quote` reports the price of a tool available to Claude. The Claude connection rejects both `enqueue_generation` and requests to quote it. In Mixar connections that offer the queue, the quote returns `generation_billing: existing_job_queue` with no total. Mixar prices the job separately from its model and parameters.
 - **Reads outside the plugin folder.** The launcher reads `~/.mixar/` (its settings, the saved tool list and the discovery records of running Mixar apps). It never reads your Mixar login: the desktop app attaches its own sign-in to each call.
-- **Reads two optional environment variables.** `MIXAR_MCP_LAUNCHER` makes the plugin run another launcher instead of Mixar's, and `MIXAR_MCP_DISCOVERY_DIR` points Mixar's launcher at another discovery folder. Both exist for testing development builds of Mixar; leave them unset for normal use.
 - **Sends no analytics of its own.** The plugin collects nothing. Mixar's own usage analytics are described below.
 - **Does not update itself.** New plugin versions arrive through the Claude plugin directory. Mixar updates through its own updater, outside this plugin.
 
@@ -73,7 +70,7 @@ This plugin is an adapter: it stores no data and sends nothing itself. Everythin
 
 - **Data collected.** When Claude calls a Mixar tool, Mixar receives the tool's inputs (including any prompts and scripts Claude writes), the scene data the tool needs, and its results. Mixar receives only the tool calls Claude makes, not your Claude conversation.
 - **Use and storage.** Mixar's backend runs each tool call under your account and keeps a diagnostic record of it (inputs, prompts within them, results and technical context) for troubleshooting and service improvement. Mixar does not currently use your content or usage data to train or fine-tune AI models.
-- **Sharing with third parties.** For a generation, Mixar's backend sends the prompt, reference images and relevant scene context to the AI provider or platform that runs the chosen model (such as OpenAI, Anthropic, Google, OpenRouter, fal.ai, Replicate, Tripo, Meshy or World Labs). Mixar does not sell your personal information.
+- **Sharing with third parties.** Claude’s scene tools exclude AI asset generation. For Mixar’s wider use of service providers, see its Privacy Policy.
 - **Retention.** Mixar deletes diagnostic records of MCP tool calls within 30 days of collection, and their backup copies within 7 days of the backup's creation. Desktop usage analytics are kept for 30 days.
 - **Usage analytics.** Mixar's desktop usage analytics are on by default and can be turned off under **Edit > Preferences > System > Privacy > Share Usage Data**. Turning them off does not stop the diagnostic records above.
 - **Contact.** Privacy questions and deletion requests: support@mixar.app.
@@ -88,11 +85,11 @@ This plugin is an adapter: it stores no data and sends nothing itself. Everythin
 
 | Platform | Status | Launcher the plugin starts |
 |----------|--------|----------------------------|
-| macOS | Verified in Claude Code with the November 12 development build ([results](VERIFICATION.md)) | `~/.mixar/connector/mixar-mcp` |
+| macOS | Version 0.2.0 verified with local companion builds, including a scene edit, render and Claude Code consent check | `~/.mixar/connector/mixar-mcp` |
 | Linux | Expected to work, not yet verified | `~/.mixar/connector/mixar-mcp` (written when Mixar first runs) |
-| Windows | Verified in Claude Code with the November 12 development build ([results](VERIFICATION.md)) | `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd` |
+| Windows | Version 0.2.0 launcher verified in native cmd.exe. The November 12 end-to-end run used the earlier plugin | `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd` |
 
-The same `.mcp.json` works on both verified platforms. Claude Code 2.1.322 resolves the extensionless `scripts/mixar-mcp` command to its `.cmd` counterpart on Windows.
+Both platforms use the same `.mcp.json`. Claude Code 2.1.322 resolves the extensionless `scripts/mixar-mcp` command to its `.cmd` counterpart on Windows.
 
 ## License
 

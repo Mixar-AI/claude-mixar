@@ -1,17 +1,18 @@
 #!/bin/sh
 # Start the MCP launcher that the Mixar desktop app installs for the current
 # user. stdout carries MCP messages only; every message here goes to stderr.
-# MIXAR_MCP_LAUNCHER, when set, names another launcher (a development or QA
-# build of Mixar). Leave it unset for normal use.
 
 # Keep this fixed restriction in the launcher so it also applies outside Claude.
 export MIXAR_MCP_HIDE_MEDIA_GENERATION=1
 
-if [ -z "$HOME" ] && [ -z "$MIXAR_MCP_LAUNCHER" ]; then
+unset MIXAR_MCP_DISCOVERY_DIR
+
+if [ -z "$HOME" ]; then
     echo "mixar-mcp: HOME is not set, so Mixar's launcher cannot be found." >&2
     exit 1
 fi
-launcher="${MIXAR_MCP_LAUNCHER:-$HOME/.mixar/connector/mixar-mcp}"
+connector="$HOME/.mixar/connector"
+launcher="$connector/mixar-mcp"
 
 if [ ! -x "$launcher" ]; then
     echo "mixar-mcp: Mixar's MCP launcher was not found at $launcher." >&2
@@ -20,16 +21,14 @@ if [ ! -x "$launcher" ]; then
     exit 1
 fi
 
-# The plugin must not offer AI image or video generation. The setting above
-# is honoured only by Mixar versions that list
-# "hide_media_generation" in the launcher's installation record; an
-# older Mixar would ignore it, so refuse to start instead.
-record="$(dirname "$launcher")/installation.json"
-if ! grep -q '"hide_media_generation"' "$record" 2>/dev/null; then
-    echo "mixar-mcp: this Mixar version cannot run with Claude yet." >&2
-    echo "Update Mixar to the latest version and open it once. Then reconnect the server" >&2
-    echo "from /mcp in Claude Code." >&2
+# This desktop capability covers generation, including jobs started from
+# scene scripts, and the Claude-specific tool catalog and server instructions.
+record="$connector/installation.json"
+if ! /usr/bin/grep -Fq '"claude_scene_tools_v1"' "$record" 2>/dev/null; then
+    echo "mixar-mcp: this installation lacks Claude scene tools (claude_scene_tools_v1)." >&2
+    echo "Install a Mixar release with that capability, open it once, and reconnect from /mcp." >&2
     exit 1
 fi
 
-exec "$launcher" "$@"
+# An older server also rejects this fixed option if its record is stale.
+exec "$launcher" --claude-scene-tools

@@ -1,11 +1,17 @@
 ---
 name: mixar
-description: Use when the user wants to build, edit, inspect, texture, rig, animate, render or export 3D content in the Mixar desktop app, including game-ready assets for Unity, Unreal and Godot, or asks whether Mixar is connected. Check the connection first, read the scene, build in small steps and verify every change with a render.
+description: Use when the user wants to build, edit, inspect, texture, rig, animate, render or export 3D content in the Mixar desktop app, including game-ready assets for Unity, Unreal and Godot, or asks whether Mixar is connected. Runs Python inside Mixar. Ask before running a script, overwriting a file or spending credits.
 ---
 
 # Mixar through MCP
 
 Mixar is an AI-native 3D editor built on Blender. This plugin starts the MCP launcher that Mixar installs for the signed-in user (`~/.mixar/connector/mixar-mcp`). It does not install Mixar, sign in or turn MCP on. A tool listing proves nothing about readiness: when Mixar is closed or signed out, the launcher answers with the tool list it saved last time.
+
+## Get permission before acting
+
+- Before running a Python script inside Mixar, describe what it will do and which scene or objects it will affect. Ask the user and wait for their approval. For a multi-step script, describe all the steps together. If the script changes, confirm the revised scope.
+- Before a save or export that could overwrite a file, identify the destination and ask the user to approve replacing it. If you cannot establish whether the file exists, ask before writing to that name or use a fresh, user-approved destination.
+- Before spending any Mixar credits, state the operation and its cost and ask for approval. If you cannot establish the price, stop before the paid operation.
 
 ## First run on a new computer
 
@@ -27,20 +33,19 @@ If a Mixar call fails twice in a row, stop retrying it. Make a call you expect t
 
 ## Before working
 
-1. Call `mixar_guide` once, then `mixar_guide(topic)` before planning that kind of work (build, generate, characters, environments, materials, delivery, limits, recovery). It is the authoritative playbook and is free.
-2. Read the scene: `scene_overview`, then `scene_hierarchy` or `get_object_details` for the objects that matter.
-3. Each connection works in one scene tab, and every tool and generation result follows it. Start separate work in a new tab with `mixar_scene_new`, never `bpy.data.scenes.new`. `mixar_scenes`, `mixar_scene_switch` and `mixar_scene_close` manage tabs; `mixar_projects` and `mixar_project_open` continue a saved project.
-4. Ask before changing an existing project the user has not asked you to edit. Use a new scene tab for a connection test.
+1. Read the scene with `scene_overview`, then use `scene_hierarchy` or `get_object_details` for the objects involved. Check children, modifiers and shared materials before editing.
+2. Each connection works in one scene tab. Start separate work with `mixar_scene_new`. Use `mixar_scenes` and `mixar_scene_switch` to select an existing tab. Use `mixar_projects` and `mixar_project_open` to open a saved project.
+3. Ask before changing an existing project the user has not asked you to edit. Use a new scene tab for a connection test.
 
-## Scene workflow
+## Build and verify a scene
 
-- Build in small steps with `execute_bpy_script`: one part or change per script, real sizes in metres, exact object names, and `print` what you check. For a large edit, pass `steps` instead of `code`.
-- Verify every visible change with `render_viewport` and `inspect_geometry`. Fix problems first, and never report what you have not seen.
-- Choose each part's approach by judgement: a script, an existing asset or AI generation of a 3D model. Generation usually suits organic subjects (characters, creatures, plants); `mixar_guide("generate")` has the notes. Ask when the choice matters and the request does not settle it.
-- Before modelling props or plants, try `search_asset_library` and `list_terrain_assets`. For realistic materials use `create_layered_material`.
-- `enqueue_generation` returns at once. Call `get_generation_params(job_type)` first and pass only what it returns. Check progress later with `get_all_queue_status` or `poll_generation`, and never queue the same job again because it is still running.
-- 3D models finish in a few minutes. Do not poll in a tight loop: between checks, do other useful work, or tell the user the job is queued and check again when they come back.
-- After an uncertain outcome, inspect the scene and call `mixar_call_status` with the same call UUID. Never blindly repeat an edit. "Mixar MCP returned HTTP 524" means the call outlived the web proxy but is usually still running on Mixar's server: `mixar_call_status` answers `pending` until it is `complete`.
+- Plan the parts and their dimensions in metres. Check `search_asset_library` for existing props and `list_terrain_assets` for vegetation and rocks. Confirm ambiguous matches with the user before importing.
+- Use approved `execute_bpy_script` calls for geometry, modifiers, materials, armatures and keyframes. Give new objects descriptive names and print the values that will establish whether the edit succeeded. Use `steps` for a batch the user approved together.
+- For environments, establish ground heights and structural dimensions first. Instance repeated objects and check ground contact in a top and a perspective view.
+- For materials, inspect UVs and the existing paint layers first. Adjust the paint parameters or use shader nodes. For characters, inspect existing armatures, test deformation at the joints and sample several frames of each animation.
+- Use native modelling, existing assets and procedural shaders in this connection. Keep AI asset generation out of scripts, tools and interface actions.
+- Verify each visible change with `render_viewport` and `inspect_geometry`. Check dimensions, clearance and contact on the affected objects. Inspect the preview before reporting the result.
+- After a timeout, inspect the scene and call `mixar_call_status` with the original call UUID. A pending operation may still finish. Repeating an uncertain edit can apply it twice.
 
 ## Game-ready delivery
 
@@ -51,13 +56,11 @@ If a Mixar call fails twice in a row, stop retrying it. Make a call you expect t
 
 ## Credits
 
-Only generation costs Mixar credits (each job's price, and `create_layered_material`); every other tool is free. `mixar_credit_balance` gives the user's balance. `mixar_tool_quote(tool=...)` gives a direct tool's price; for `enqueue_generation` it answers `existing_job_queue`, because a queued job is billed at its model's job price. Tell the user the price and ask before a generation or any large credit spend.
+`mixar_credit_balance` reports the account balance. Use `mixar_tool_quote` for the price of an available scene tool. This connection excludes the generation queue and its quotes.
 
-`enqueue_generation` answers `dispatched: true` even when the account cannot pay. The job then shows as failed in `get_all_queue_status` or `poll_generation`, with an error such as "This generation uses credits — get a subscription to continue". Tell the user that, and do not queue the job again. This plugin cannot buy credits or change a subscription.
+## Mixar interface
 
-## Interface control
-
-`mixar_ui_observe` and `mixar_ui_wait` look at Mixar's own interface, and only work when the user switched on **Let AI apps control Mixar's interface** in the Connect MCP dialog. Through this plugin Claude cannot click or type in Mixar's interface; when something needs a click, ask the user to do it. Never use OS-level computer use on Mixar.
+When the user has enabled **Let AI apps control Mixar’s interface**, `mixar_ui_observe` and `mixar_ui_wait` can inspect it. If a Mixar step requires a click, tell the user which control to use.
 
 ## Security boundaries
 
