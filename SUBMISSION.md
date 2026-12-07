@@ -28,42 +28,20 @@ push: validation applies to one commit. The launcher calls Mixar's installed
 program, so the portal holds it for manual review. Local CLI validation is not
 the portal/security scan.
 
-## Current portal findings
+## December 3 Verified request
 
-The repository error is resolved: the portal now reports name/publisher checks
-passed and produces policy findings. A policy hold permits submission for review
-but is not approval to publish.
+Anthropic declined the Verified request for this plugin. The reviewer asked for six changes before a new request. The reviewer also said eligibility for plugins that start a desktop app’s own server awaits a rule from Anthropic.
 
-- Image references: evidence images are displayed with Markdown image syntax;
-  they are not executable and neither launcher references them. Re-validation
-  must confirm whether this clears the three image findings.
-- Scripts the validator could not follow: expected for the disclosed handoff to
-  Mixar's installed launcher. Retained for review; removing it would remove the
-  plugin's connection to Mixar.
-- Verified organization: the portal identifies this organization as unverified.
-  Its informational notices say local servers/scripts are not refused yet, but
-  describe future Verified-only acceptance. Ask the reviewer to confirm the
-  organization's eligibility and verification requirements before publication.
-- Fixed environment setting: moved from the MCP configuration into both
-  launcher scripts, as the portal recommends. It remains forced on.
-- Explicit interpreter: the extensionless command is retained because it was
-  tested on macOS and Windows, where Claude Code selects the CMD counterpart.
-  Switching it to `sh` would change the tested Windows startup path.
-- The icon field is intentional for the listing; the portal says no action is
-  needed. Local-server availability and image-pass notices are informational.
-- A separate directory-links finding was mentioned but its wording was not
-  provided. Check it if it recurs; no listing URL has been invented.
+| Review point | What to verify before requesting review again |
+| --- | --- |
+| AI generation | A compatible desktop and backend omit generation tools and reject AI jobs, including calls through scripts. Native modelling and rendering work. |
+| Python and consent | The listing identifies in-app Python execution. The bundled skill asks for approval before scripts, file overwrites and credit spending. |
+| Launcher selection | The plugin starts the Mixar-installed connector at its fixed per-user path. Windows uses the system copy of `findstr.exe`. |
+| Playbook | The workflow ships in `skills/mixar/SKILL.md`. Check the live and cached catalogs, initialization, resources and prompts for runtime playbook delivery. |
+| Interface instructions | Check both the skill and the server instructions for the reviewer’s requested removal. |
+| Credit quotes | The README distinguishes a direct-tool quote from separately billed queue jobs. |
 
-Reviewer note:
-
-> Mixar is an installed desktop 3D editor. This plugin's readable launchers start
-> the MCP launcher installed by Mixar for the current user; they install no
-> packages and download no code. They require Mixar's media-restriction capability
-> and force that restriction on. The bundled images are documentation and branding
-> only; no script executes them. Our portal currently marks the organization as
-> unverified. Please confirm eligibility and the organization-verification steps
-> required for this local MCP integration. The public Mixar desktop installer now
-> includes the required launcher capability.
+The case is closed. Anthropic directs the publisher to its Help and appeals page for the timing of another request.
 
 ## Data handling answers
 
@@ -74,9 +52,8 @@ the plugin as processing no personal data simply because the adapter stores none
   results under the user's signed-in account. Inputs may contain personal data.
   The adapter does not read Claude conversation history or Mixar login secrets.
 - **Destinations:** the local launcher reaches Mixar over authenticated loopback.
-  Mixar forwards calls to its own backend, `api.mixar.app`. User-requested AI 3D
-  generation may send prompts and reference assets to the providers disclosed
-  in the privacy policy. The README describes these flows.
+  Mixar forwards scene tool calls to its own backend, `api.mixar.app`.
+  This plugin excludes AI generation jobs.
 - **Retention:** diagnostic tool-call records are retained for up to 30 days;
   isolated backup copies for up to 7 days from backup creation, subject to the
   privacy policy's lawful exceptions. Desktop usage analytics are retained for
@@ -102,20 +79,4 @@ credentials.
 
 ## Release and portal status
 
-- Client PR #2078 and backend PR #2024 merged into
-  `feature/mixar-blastoff`.
-- Client merge: `2fc0fef0781eb5fb45ab37317feb36ca1c0d6829`.
-- Backend merge: `8f0f256e61bc12f89c6240faee7a16d167a6ce60`.
-- The first public installer with the required launcher capability was
-  [Mixar 4.4.7](https://github.com/Mixar-AI/mixar-app/releases/tag/v4.4.7).
-  Reviewers should use the [latest public installer](https://github.com/Mixar-AI/mixar-app/releases/latest).
-- Portal validation now completes with policy holds and informational notices
-  described above. Select **Re-validate** on the Source step after fixes, using
-  branch `main` and a blank plugin path. Security scan and completed submission
-  remain unconfirmed.
-- Keep automatic publishing off until the released app/backend have been
-  verified together. Review the contact, data handling and compliance answers
-  before **Submit for review**. Passing checks is separate from **Publish**.
-
-See `VERIFICATION.md` for the observed platform and workflow results. Cowork
-and Linux plugin loading are not verified; don't claim them tested in the listing.
+The November plugin used the desktop’s image/video restriction. This review needs the broader `claude_scene_tools_v1` capability and its matching backend behavior. See [verification](VERIFICATION.md) for the builds tested. After release, revalidate the intended commit and request another review when the portal allows it. Keep automatic publishing off until the released desktop and backend have been verified together.

@@ -1,5 +1,19 @@
 # Verification
 
+## Claude directory changes, December 7, 2026
+
+| Check | Result |
+| --- | --- |
+| Prior behavior at `a789166` over MCP stdio on macOS | The installed connector served 75 cached tools. They included `enqueue_generation`, `create_layered_material` and `mixar_guide`. Initialization referenced the guide and contained the OS-control instruction. The guide was also listed as a resource. |
+| POSIX launcher | All six tests in `tests/test_launcher.py` passed on macOS. |
+| Windows batch launcher | The same six tests passed under native Windows cmd.exe on the shared QA host, using a temporary profile and fixture connector. |
+| Installed desktop compatibility | The current per-user record advertised only `hide_media_generation`. The plugin exited 1 with setup guidance and zero bytes on stdout. The installed connector independently rejected the required `--claude-scene-tools` option. |
+| Compatible desktop and backend | Pending companion implementation and an end-to-end run. The launcher fixtures verify delegation and refusal. They do not exercise scene editing, script execution or credit billing. |
+
+Run `python -B -m unittest discover -s tests -v` to repeat the launcher tests. They cover fixed launcher selection, isolated discovery, fixed arguments, exit propagation, missing profile/launcher/record and old or similarly named capabilities.
+
+The results below describe earlier plugin and desktop revisions.
+
 ## Public Mixar 4.5.2 on macOS (2026-11-25)
 
 The plugin command from `.mcp.json` started the default per-user launcher for
