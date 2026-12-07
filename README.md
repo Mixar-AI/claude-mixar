@@ -15,7 +15,7 @@ The plugin has two parts:
 
 You do not need a Mixar API key, a token or a separate Python or Node.js installation. The launcher runs on the Python that ships inside Mixar.
 
-This version requires a Mixar desktop and backend that support Claude’s restricted scene tools. The plugin checks for `claude_scene_tools_v1` in the installed connector record and requests that mode at startup. The companion runtime support is pending. The installed connector verified on December 7 advertises only `hide_media_generation` and exits before connecting. See the [verification results](VERIFICATION.md).
+Version 0.2.0 requires the matching Mixar desktop release and backend deployment. The plugin checks for `claude_scene_tools_v1` in the installed connector record and requests that mode at startup. On December 7 the companion builds passed local end-to-end testing. The previously released connector advertised only `hide_media_generation`, and the plugin refused to start with it. See the [verification results](VERIFICATION.md).
 
 ## Set up
 
@@ -60,7 +60,6 @@ Read this before installing.
 - **Talks to Mixar over loopback, and Mixar talks to its backend.** The launcher connects to the desktop app on `127.0.0.1` with a per-launch token. The desktop app forwards tool calls to Mixar's backend (`api.mixar.app`) under your signed-in account.
 - **AI generation is disabled for Claude.** The required mode excludes AI jobs for models, textures, materials, rigs, images and video, including jobs requested by scene scripts. Existing assets, procedural scene edits and native still or animation renders are supported.
 - **Credit quotes.** `mixar_tool_quote` reports a direct tool’s price. For `enqueue_generation` it returns `existing_job_queue`, which means Mixar bills a queued job separately according to the model and parameters. The quote does not price that job. The Claude plugin excludes the queue tool.
-
 - **Reads outside the plugin folder.** The launcher reads `~/.mixar/` (its settings, the saved tool list and the discovery records of running Mixar apps). It never reads your Mixar login: the desktop app attaches its own sign-in to each call.
 - **Sends no analytics of its own.** The plugin collects nothing. Mixar's own usage analytics are described below.
 - **Does not update itself.** New plugin versions arrive through the Claude plugin directory. Mixar updates through its own updater, outside this plugin.
@@ -86,9 +85,9 @@ This plugin is an adapter: it stores no data and sends nothing itself. Everythin
 
 | Platform | Status | Launcher the plugin starts |
 |----------|--------|----------------------------|
-| macOS | Earlier plugin verified on November 12 ([results](VERIFICATION.md)) | `~/.mixar/connector/mixar-mcp` |
+| macOS | Version 0.2.0 verified with local companion builds, including a scene edit, render and Claude Code consent check | `~/.mixar/connector/mixar-mcp` |
 | Linux | Expected to work, not yet verified | `~/.mixar/connector/mixar-mcp` (written when Mixar first runs) |
-| Windows | Earlier plugin verified on November 12 ([results](VERIFICATION.md)) | `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd` |
+| Windows | Version 0.2.0 launcher verified in native cmd.exe. The November 12 end-to-end run used the earlier plugin | `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd` |
 
 Both platforms use the same `.mcp.json`. Claude Code 2.1.322 resolves the extensionless `scripts/mixar-mcp` command to its `.cmd` counterpart on Windows.
 

@@ -27,6 +27,8 @@ Run `/mcp` in Claude Code, select the `mixar` server and reconnect it, or start 
 
 If `/mcp` shows the `mixar` server as failed, the launcher did not start. If the message names `claude_scene_tools_v1`, this install cannot provide the restricted tool set. Use a release that supports it, open Mixar once and reconnect. The server's details in `/mcp`, or a session started with `claude --debug`, show the launcher's own message, such as the path where it looked for Mixar's launcher.
 
+If the launcher starts but `mixar_ui_context` reports `scene_tools: incompatible`, the desktop or its backend lacks the required scene tools. Update Mixar and reconnect once the matching backend is deployed.
+
 If you also added Mixar by hand earlier (for example with `claude mcp add mixar …`), remove that entry with `claude mcp remove mixar`, so that each Mixar tool is listed once.
 
 ## Where it runs

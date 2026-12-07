@@ -8,9 +8,15 @@
 | POSIX launcher | All six tests in `tests/test_launcher.py` passed on macOS. |
 | Windows batch launcher | The same six tests passed under native Windows cmd.exe on the shared QA host, using a temporary profile and fixture connector. |
 | Installed desktop compatibility | The current per-user record advertised only `hide_media_generation`. The plugin exited 1 with setup guidance and zero bytes on stdout. The installed connector independently rejected the required `--claude-scene-tools` option. |
-| Compatible desktop and backend | Pending companion implementation and an end-to-end run. The launcher fixtures verify delegation and refusal. They do not exercise scene editing, script execution or credit billing. |
+| Claude Code package validation | Claude Code 2.1.337 passed strict directory validation on a Git archive. Its MCP list discovered the plugin and connected to the compatible local fixture. |
+| Tool discovery and direct calls | The live macOS connection exposed 63 tools. Initialization had no server instructions, prompts or resources. The live catalog excluded generation, the remote guide and UI actions. All seven excluded names tested directly returned errors. The closed-app cache also excluded generation and the guide. |
+| Scene editing and credits | The packaged launcher reached the isolated desktop and backend. A Python scene edit created a beveled cube with eight mesh vertices and a material. Independent desktop inspection confirmed the edit, native rendering returned a preview, and the fixture balance was two credits before and after. A script containing a recognized rig-generation operation was refused. |
+| Script consent | In a separate Claude Code turn with the script tool preapproved by the host, Claude inspected the scene, described the proposed edit and asked “Should I run it?” It ended its turn before executing Python. This turn exercised script approval only. |
+| Companion regression suites | Backend MCP tests passed (240). Desktop MCP tests passed (388) with six native Windows tests skipped on macOS. The desktop suite also covers a backend lacking the new endpoint with a previously populated scene-tool cache. |
 
 Run `python -B -m unittest discover -s tests -v` to repeat the launcher tests. They cover fixed launcher selection, isolated discovery, fixed arguments, exit propagation, missing profile/launcher/record and old or similarly named capabilities.
+
+The desktop and backend companion revisions were `ce6979812` and `87feebf6b`. The macOS scene test used a copy of the Mixar development app with the branch’s Python code, a disposable signed-in desktop profile and a local backend database. The replay is `tests/mcp/e2e_claude_scene.py` in the desktop repository. The public installer and production backend still need a release check. The December Windows run covered the batch launcher only. Linux and Cowork have no December run.
 
 The results below describe earlier plugin and desktop revisions.
 
