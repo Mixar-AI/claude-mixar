@@ -63,7 +63,6 @@ Read this before installing.
 - **Leaves out AI image and video generation.** Both launcher scripts set `MIXAR_MCP_HIDE_MEDIA_GENERATION=1` for the server. Mixar then leaves AI image and video generation out of the tools, descriptions and guide it gives Claude, does not offer the tool that clicks in Mixar's interface, and refuses those jobs even when a script asks for them. 3D generation stays available. With a Mixar version that cannot do this, the plugin refuses to start and asks you to update Mixar.
 - **Spends Mixar credits.** AI generation jobs and `create_layered_material` cost Mixar credits from your account; every other tool is free. `mixar_tool_quote` gives the current price before a call. The plugin cannot buy credits or change a subscription.
 - **Reads outside the plugin folder.** The launcher reads `~/.mixar/` (its settings, the saved tool list and the discovery records of running Mixar apps). It never reads your Mixar login: the desktop app attaches its own sign-in to each call.
-- **Reads two optional environment variables.** `MIXAR_MCP_LAUNCHER` makes the plugin run another launcher instead of Mixar's, and `MIXAR_MCP_DISCOVERY_DIR` points Mixar's launcher at another discovery folder. Both exist for testing development builds of Mixar; leave them unset for normal use.
 - **Sends no analytics of its own.** The plugin collects nothing. Mixar's own usage analytics are described below.
 - **Does not update itself.** New plugin versions arrive through the Claude plugin directory. Mixar updates through its own updater, outside this plugin.
 

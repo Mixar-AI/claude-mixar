@@ -29,10 +29,6 @@ If `/mcp` shows the `mixar` server as failed, the launcher did not start. A mess
 
 If you also added Mixar by hand earlier (for example with `claude mcp add mixar …`), remove that entry with `claude mcp remove mixar`, so that each Mixar tool is listed once.
 
-## Development and QA builds
-
-`MIXAR_MCP_LAUNCHER` points the plugin at another launcher (for example a source build's), and `MIXAR_MCP_DISCOVERY_DIR` at another discovery folder. Set them in the shell that starts Claude Code; when unset, the defaults apply.
-
 ## Where it runs
 
 Claude must run on the same computer as Mixar: the launcher only reaches the Mixar app on its own computer. The plugin's MCP server loads in Claude Code (terminal, IDE extensions and the desktop app's Code tab) and in Cowork sessions that run on your computer. Chat on claude.ai, in the desktop app and on mobile does not start local servers.
