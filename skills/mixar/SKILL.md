@@ -56,7 +56,7 @@ If a Mixar call fails twice in a row, stop retrying it. Make a call you expect t
 
 ## Credits
 
-`mixar_credit_balance` reports the account balance. `mixar_tool_quote` reports a direct tool’s price. A quote marked `existing_job_queue` identifies separate job billing and gives no model-job price.
+`mixar_credit_balance` reports the account balance. Use `mixar_tool_quote` for the price of an available scene tool. This connection excludes the generation queue and its quotes.
 
 ## Mixar interface
 
