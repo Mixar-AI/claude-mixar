@@ -11,14 +11,11 @@ if "%USERPROFILE%"=="" goto nohome
 set "LAUNCHER=%USERPROFILE%\.mixar\connector\mixar-mcp.cmd"
 
 if not exist "%LAUNCHER%" goto missing
-rem The plugin must not offer AI image or video generation. The setting above
-rem is honoured only by Mixar versions that list
-rem "hide_media_generation" in the launcher's installation record; an
-rem older Mixar would ignore it, so refuse to start instead.
+rem Require the desktop capability for Claude scene tools.
 set "RECORD=%USERPROFILE%\.mixar\connector\installation.json"
-"%SystemRoot%\System32\findstr.exe" /l /c:"hide_media_generation" "%RECORD%" >nul 2>&1 || goto old
+"%SystemRoot%\System32\findstr.exe" /l /c:"\"claude_scene_tools_v1\"" "%RECORD%" >nul 2>&1 || goto old
 rem Transfer control directly to the installed batch file.
-"%LAUNCHER%"
+"%LAUNCHER%" --claude-scene-tools
 
 :nohome
 >&2 echo mixar-mcp: USERPROFILE is not set, so Mixar's launcher cannot be found.
@@ -31,7 +28,6 @@ exit /b 1
 exit /b 1
 
 :old
->&2 echo mixar-mcp: this Mixar version cannot run with Claude yet.
->&2 echo Update Mixar to the latest version and open it once. Then reconnect the server
->&2 echo from /mcp in Claude Code.
+>&2 echo mixar-mcp: this installation lacks Claude scene tools (claude_scene_tools_v1).
+>&2 echo Install a Mixar release with that capability, open it once, and reconnect from /mcp.
 exit /b 1

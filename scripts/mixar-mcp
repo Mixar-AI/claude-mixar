@@ -21,16 +21,14 @@ if [ ! -x "$launcher" ]; then
     exit 1
 fi
 
-# The plugin must not offer AI image or video generation. The setting above
-# is honoured only by Mixar versions that list
-# "hide_media_generation" in the launcher's installation record; an
-# older Mixar would ignore it, so refuse to start instead.
+# This desktop capability covers generation, including jobs started from
+# scene scripts, and the Claude-specific tool catalog and server instructions.
 record="$connector/installation.json"
-if ! /usr/bin/grep -Fq '"hide_media_generation"' "$record" 2>/dev/null; then
-    echo "mixar-mcp: this Mixar version cannot run with Claude yet." >&2
-    echo "Update Mixar to the latest version and open it once. Then reconnect the server" >&2
-    echo "from /mcp in Claude Code." >&2
+if ! /usr/bin/grep -Fq '"claude_scene_tools_v1"' "$record" 2>/dev/null; then
+    echo "mixar-mcp: this installation lacks Claude scene tools (claude_scene_tools_v1)." >&2
+    echo "Install a Mixar release with that capability, open it once, and reconnect from /mcp." >&2
     exit 1
 fi
 
-exec "$launcher"
+# An older server also rejects this fixed option if its record is stale.
+exec "$launcher" --claude-scene-tools
