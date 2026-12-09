@@ -64,8 +64,7 @@ the plugin as processing no personal data simply because the adapter stores none
 
 ## Review examples
 
-1. "Check whether Mixar is connected and summarize the current scene without
-   changing it."
+1. "Check whether Mixar is connected and list my open scene tabs without changing the project."
 2. "In a new scene tab, use scripts and simple materials to build a one-metre
    wooden shipping crate. Render a hero preview and correct visible problems.
    Do not use AI generation or paid materials."

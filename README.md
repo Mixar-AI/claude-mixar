@@ -30,7 +30,7 @@ If you added Mixar to Claude Code by hand before, remove that entry (`claude mcp
 
 ## Example prompts
 
-- "Check whether Mixar is connected and summarize the current scene without changing it."
+- "Check whether Mixar is connected and list my open scene tabs without changing the project."
 - "In a new scene tab, model a one-metre low-poly wooden crate with scripts, check its size and show me a preview."
 - "Export the crate for Godot as a GLB to my Downloads folder and tell me whether the export verification passed."
 - "Inspect the crate’s UV map and tell me which faces need attention."
@@ -48,7 +48,7 @@ If you added Mixar to Claude Code by hand before, remove that entry (`claude mcp
 | Scene tabs and projects | `mixar_scene_new`, `mixar_scenes`, `mixar_scene_switch`, `mixar_scene_close`, `mixar_projects`, `mixar_project_open` |
 | Account | `mixar_credit_balance`, `mixar_tool_quote` |
 
-The live tool list comes from the running Mixar app and can change between Mixar releases. Every tool declares whether it is read-only or can change your scene.
+The live tool list comes from the running Mixar app and can change between Mixar releases. On 4.5.7, some scene inspection tools can mark the project dirty or add history, and image captures can store references. For a check that leaves the project untouched, the plugin uses connection status and tab listing.
 
 ## What the plugin runs, sends and fetches
 

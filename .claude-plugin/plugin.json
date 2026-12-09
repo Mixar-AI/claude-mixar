@@ -2,7 +2,7 @@
   "name": "mixar",
   "displayName": "Mixar",
   "icon": "./assets/icon.png",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Build, inspect, render and export 3D scenes in Mixar Desktop 4.5.7 or later. Sign in and turn on Connect MCP. The plugin runs Python inside Mixar with your account’s privileges. Claude asks before running a script, overwriting a file or spending Mixar credits.",
   "author": {
     "name": "Mixar",

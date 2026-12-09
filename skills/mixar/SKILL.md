@@ -29,13 +29,14 @@ Check softly before anything else. Call `mixar_status`; if it is not listed, cal
 
 Each time the user says they are done with a setup step, call `mixar_status` again and say what it shows. Never install Mixar, change its preferences or sign in for the user.
 
-If a Mixar call fails twice in a row, stop retrying it. Make a call you expect to succeed (such as `scene_overview`) to check the connection, or tell the user what failed.
+If a Mixar call fails twice in a row, stop retrying it. Use `mixar_status` to check the connection, or tell the user what failed.
 
 ## Before working
 
-1. Read the scene with `scene_overview`, then use `scene_hierarchy` or `get_object_details` for the objects involved. Check children, modifiers and shared materials before editing.
-2. Each connection works in one scene tab. Start separate work with `mixar_scene_new`. Use `mixar_scenes` and `mixar_scene_switch` to select an existing tab. Use `mixar_projects` and `mixar_project_open` to open a saved project.
-3. Ask before changing an existing project the user has not asked you to edit. Use a new scene tab for a connection test.
+1. For a connection check or a request to leave the project untouched, use `mixar_status` and `mixar_scenes` to report connection state and tab names. With interface control enabled and `mixar_ui_observe` available in the connected host, use it with `image: false` for visible UI details. On Mixar 4.5.7 deeper scene inspections can mark the project dirty or add history, and image tools can store references even when marked read-only. If those tools are needed for an inspection-only request, explain the side effects and wait for permission before using them.
+2. For a requested edit, read the scene with `scene_overview`, then use `scene_hierarchy` or `get_object_details` for the objects involved. Check children, modifiers and shared materials before editing.
+3. Each connection works in one scene tab. Start separate work with `mixar_scene_new`. Use `mixar_scenes` and `mixar_scene_switch` to select an existing tab. Use `mixar_projects` and `mixar_project_open` to open a saved project.
+4. Ask before changing an existing project the user has not asked you to edit.
 
 ## Build and verify a scene
 
@@ -60,7 +61,7 @@ If a Mixar call fails twice in a row, stop retrying it. Make a call you expect t
 
 ## Mixar interface
 
-When the user has enabled **Let AI apps control Mixar’s interface**, `mixar_ui_observe` and `mixar_ui_wait` can inspect it. If a Mixar step requires a click, tell the user which control to use.
+Use `mixar_ui_observe` and `mixar_ui_wait` only when the user has enabled **Let AI apps control Mixar’s interface** and the connected host lists the tool. On Mixar 4.5.7, a catalog search can still suggest disabled tools. If a Mixar step requires a click, tell the user which control to use.
 
 ## Security boundaries
 
