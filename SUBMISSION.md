@@ -78,4 +78,4 @@ credentials.
 
 ## Release and portal status
 
-Mixar Desktop 4.5.7 and backend 3.3.20 now serve the scene-only connection in production. The 0.2.1 package passed the macOS connection check. Revalidate read-only behavior and UI opt-in after the companion fixes ship, then request another review when the portal allows it. Keep automatic publishing off pending that check and Anthropic’s eligibility decision. [Verification](VERIFICATION.md)
+Submit plugin 0.2.2 against the released Mixar Desktop 4.5.7 and backend 3.3.20 when the portal allows another request. Include the [release SHAs and connection checks](docs/qa/0.2.2/release-smoke.json), the [complete catalog](docs/qa/0.2.2/tools-list.json) and the [generation and scene replay](docs/qa/0.2.2/scene-generation.json). For a request to leave the project untouched, demonstrate connection status and tab listing. The connector still marks some deeper inspections and captures read-only even though they can add history or store references. Keep automatic publishing off pending Anthropic’s eligibility decision. [Verification](VERIFICATION.md)

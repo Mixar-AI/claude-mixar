@@ -1,0 +1,25 @@
+{
+  "live_tools": 65,
+  "refused_tools": [
+    "create_layered_material",
+    "detect_turnaround_views",
+    "enqueue_generation",
+    "get_generation_params",
+    "mixar_guide",
+    "mixar_ui_act",
+    "poll_generation"
+  ],
+  "refused_generation_types": [
+    "model_3d",
+    "tripo_texture",
+    "mat_gen",
+    "tripo_rig",
+    "image_gen",
+    "video_gen"
+  ],
+  "queued_jobs": 0,
+  "object": "MCP_QA_CUBE_ea9cb063",
+  "mesh_vertices": 8,
+  "credits_before": 2,
+  "credits_after": 2
+}
