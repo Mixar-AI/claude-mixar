@@ -1,0 +1,253 @@
+{
+  "tools": 65,
+  "tables": 69,
+  "reads": 35,
+  "saved_project_equal": true,
+  "checks": [
+    {
+      "tool": "mixar_ui_observe",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_ui_wait",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_ui_call_status",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_scenes",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_projects",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "ancestors",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "children",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "descendants",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "describe_object",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "get_object_details",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "get_operation",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "get_paint_channels",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "get_paint_layer_stack",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "inspect_assembly",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "inspect_geometry",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "inspect_spatial_constraints",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "list_library_assets",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "list_moodboard_images",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "list_operations",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "list_rules",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "list_scene_meshes",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "list_terrain_assets",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "measure_groups",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_call_status",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_credit_balance",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_status",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_tool_catalog",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "mixar_tool_quote",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "operation_history_summary",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "operations_for_object",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "read_agent_history",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "roots",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "scene_hierarchy",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "scene_overview",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    },
+    {
+      "tool": "search_asset_library",
+      "error": false,
+      "scene_equal": true,
+      "history_equal": true,
+      "database_equal": true
+    }
+  ]
+}

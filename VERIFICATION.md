@@ -1,5 +1,25 @@
 # Verification
 
+## Plugin 0.2.2 on released Mixar 4.5.7 and backend 3.3.20
+
+On December 9 the packaged launcher connected to the signed public macOS app and production backend. The scene-only connection exposed 65 tools with UI control enabled. Generation submissions, UI actions and the server playbook were absent. [Full production tools/list](docs/qa/0.2.2/tools-list.json) · [Release SHAs and connection checks](docs/qa/0.2.2/release-smoke.json)
+
+The Mixar QA harness ran the same launcher against the two release tags in an isolated Mac app and disposable backend. Model, texture, material, rig, image and video generation were refused through direct requests and both script forms. The queue stayed empty and the balance stayed at two credits. A normal scene edit created an eight-vertex beveled cube and returned a preview. [Scene and generation replay](docs/qa/0.2.2/scene-generation.json)
+
+The harness checked connection status and tab listing with native UI control both off and on, plus text-only UI observation when enabled. Each call preserved the scene, saved file, operation history and all 69 database tables. With native UI control off the list contained 63 tools. A catalog search could suggest UI observation, and a direct call was refused. Some deeper inspections can mark a project dirty or add history, and captures can store image references even when labeled read-only. The 0.2.2 skill asks for consent before those operations when the user requests an untouched project. [Per-call checks](docs/qa/0.2.2/release-smoke.json)
+
+Six launcher tests and Claude Code package validation passed on macOS. Cowork and native Windows/Linux host runs on 0.2.2 are outstanding. Anthropic controls eligibility for plugins that launch an installed desktop app’s server.
+
+## Plugin 0.2.1 with public Mixar 4.5.7, December 9, 2026
+
+Plugin commit `e6b3f2df39b44e2836f085c8df35be6eac4fc2e8` launched the installed, signature-verified arm64 Mixar 4.5.7 app’s scene connector. The signed-in production backend reported version 3.3.20. With native interface control enabled, the connection exposed 65 tools, omitted generation submissions and UI actions, and answered `mixar_status` as connected. [Release smoke and source revisions](docs/qa/2026-12-09/release-smoke.json)
+
+The released backend still uses the edit path for some read-only calls and labels six image-capture tools as read-only. The released desktop can also suggest disabled interface tools in catalog search. Plugin 0.2.2 accounts for both behaviors on the released runtime. See the verification above.
+
+With backend change `75dd68414` and desktop change `6895b60ce`, every one of the 35 tools marked read-only preserved the isolated QA project, scene, operation history and all 69 database tables. The six capture tools now disclose their side effects. The candidate also refused direct and scripted generation in all six categories, created and rendered the test mesh, queued zero jobs and preserved both fixture credits. [Scene and generation replay](docs/qa/2026-12-09/candidate-scene.json) · [Candidate read-only results](docs/qa/2026-12-09/candidate-read-only.json)
+
+The production smoke covered macOS. Cowork, Windows and Linux end-to-end coverage for this version and Anthropic Verified eligibility still require confirmation.
+
 ## Claude directory changes, December 7, 2026
 
 | Check | Result |

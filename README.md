@@ -9,13 +9,13 @@ The plugin has two parts:
 
 ## Requirements
 
-- The Mixar desktop app on macOS or Windows (Linux is expected to work but is not yet verified), with a Mixar account signed in and **Connect MCP** turned on. Both are done once in Mixar's interface.
+- Mixar Desktop 4.5.7 or later on macOS or Windows (Linux is expected to work but is not yet verified), with a Mixar account signed in and **Connect MCP** turned on. Both are done once in Mixar's interface.
 - Claude running on the same computer as Mixar: Claude Code (terminal, IDE extensions or the desktop app's Code tab), or a Cowork session that runs on your computer. Chat on claude.ai, in the desktop app and on mobile does not start local MCP servers, so it cannot use this plugin.
 - An internet connection: Mixar's tools run through Mixar's backend under your account.
 
 You do not need a Mixar API key, a token or a separate Python or Node.js installation. The launcher runs on the Python that ships inside Mixar.
 
-Version 0.2.0 requires the matching Mixar desktop release and backend deployment. The plugin checks for `claude_scene_tools_v1` in the installed connector record and requests that mode at startup. On December 7 the companion builds passed local end-to-end testing. The previously released connector advertised only `hide_media_generation`, and the plugin refused to start with it. See the [verification results](VERIFICATION.md).
+Mixar Desktop 4.5.7 includes the scene-only connector. The plugin checks for `claude_scene_tools_v1` in the installed connector record and requests that mode at startup. If the capability is missing, update Mixar, open it once and reconnect Claude. See the [verification results](VERIFICATION.md).
 
 ## Set up
 
@@ -30,7 +30,7 @@ If you added Mixar to Claude Code by hand before, remove that entry (`claude mcp
 
 ## Example prompts
 
-- "Check whether Mixar is connected and summarize the current scene without changing it."
+- "Check whether Mixar is connected and list my open scene tabs without changing the project."
 - "In a new scene tab, model a one-metre low-poly wooden crate with scripts, check its size and show me a preview."
 - "Export the crate for Godot as a GLB to my Downloads folder and tell me whether the export verification passed."
 - "Inspect the crate’s UV map and tell me which faces need attention."
@@ -48,7 +48,7 @@ If you added Mixar to Claude Code by hand before, remove that entry (`claude mcp
 | Scene tabs and projects | `mixar_scene_new`, `mixar_scenes`, `mixar_scene_switch`, `mixar_scene_close`, `mixar_projects`, `mixar_project_open` |
 | Account | `mixar_credit_balance`, `mixar_tool_quote` |
 
-The live tool list comes from the running Mixar app and can change between Mixar releases. Every tool declares whether it is read-only or can change your scene.
+The live tool list comes from the running Mixar app and can change between Mixar releases. On 4.5.7, some scene inspection tools can mark the project dirty or add history, and image captures can store references. For a check that leaves the project untouched, the plugin uses connection status and tab listing.
 
 ## What the plugin runs, sends and fetches
 
@@ -85,7 +85,7 @@ This plugin is an adapter: it stores no data and sends nothing itself. Everythin
 
 | Platform | Status | Launcher the plugin starts |
 |----------|--------|----------------------------|
-| macOS | Version 0.2.0 verified with local companion builds, including a scene edit, render and Claude Code consent check | `~/.mixar/connector/mixar-mcp` |
+| macOS | 0.2.2 connected to the public 4.5.7 release. See [verification](VERIFICATION.md) for the separate scene and consent checks | `~/.mixar/connector/mixar-mcp` |
 | Linux | Expected to work, not yet verified | `~/.mixar/connector/mixar-mcp` (written when Mixar first runs) |
 | Windows | Version 0.2.0 launcher verified in native cmd.exe. The November 12 end-to-end run used the earlier plugin | `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd` |
 

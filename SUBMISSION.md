@@ -64,8 +64,7 @@ the plugin as processing no personal data simply because the adapter stores none
 
 ## Review examples
 
-1. "Check whether Mixar is connected and summarize the current scene without
-   changing it."
+1. "Check whether Mixar is connected and list my open scene tabs without changing the project."
 2. "In a new scene tab, use scripts and simple materials to build a one-metre
    wooden shipping crate. Render a hero preview and correct visible problems.
    Do not use AI generation or paid materials."
@@ -79,4 +78,4 @@ credentials.
 
 ## Release and portal status
 
-The November plugin used the desktop’s image/video restriction. This review needs the broader `claude_scene_tools_v1` capability and its matching backend behavior. See [verification](VERIFICATION.md) for the builds tested. After release, revalidate the intended commit and request another review when the portal allows it. Keep automatic publishing off until the released desktop and backend have been verified together.
+Submit plugin 0.2.2 against the released Mixar Desktop 4.5.7 and backend 3.3.20 when the portal allows another request. Include the [release SHAs and connection checks](docs/qa/0.2.2/release-smoke.json), the [complete catalog](docs/qa/0.2.2/tools-list.json) and the [generation and scene replay](docs/qa/0.2.2/scene-generation.json). For a request to leave the project untouched, demonstrate connection status and tab listing. The connector still marks some deeper inspections and captures read-only even though they can add history or store references. Keep automatic publishing off pending Anthropic’s eligibility decision. [Verification](VERIFICATION.md)
