@@ -20,5 +20,10 @@
     "listed_ui_act": false,
     "protocol_version": "2025-11-25",
     "status": "connected"
+  },
+  "isolated_qa": {
+    "desktop_commit": "6895b60ce69d012f7c04cc4d886d596a81add50e",
+    "backend_commit": "75dd6841480a1bdbbdcefbfedf981900541a6b00",
+    "connector_modes_harness_commit": "c24863054f4fc44d13f60e4455363536e36cb0b7"
   }
 }
