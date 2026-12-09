@@ -37,7 +37,7 @@ The production smoke covered macOS. Cowork, Windows and Linux end-to-end coverag
 | Overwrite consent | With the export tool preapproved, Claude inspected the scene and asked for confirmation before replacing a disposable existing file. It also identified the temporary folder as an unsupported export destination. The file kept its original contents. No paid operation was exercised. |
 | Companion regression suites | Backend MCP tests passed (240). Desktop MCP tests passed (388) with six native Windows tests skipped on macOS. The desktop suite also covers a backend lacking the new endpoint with a previously populated scene-tool cache. |
 
-Run `python -B -m unittest discover -s tests -v` to repeat the launcher tests. They cover fixed launcher selection, isolated discovery, fixed arguments, exit propagation, missing profile/launcher/record and old or similarly named capabilities.
+The launcher tests were removed from the plugin for directory submission, which accepts no `.py` files. To repeat them, check out `308a808` and run `python -B -m unittest discover -s tests -v`. They cover fixed launcher selection, isolated discovery, fixed arguments, exit propagation, missing profile/launcher/record and old or similarly named capabilities.
 
 The desktop and backend companion revisions were `ccff14ef3` and `87feebf6b`. The macOS scene test used a copy of the Mixar development app with the branch’s Python code, a disposable signed-in desktop profile and a local backend database. The replay is `tests/mcp/e2e_claude_scene.py` in the desktop repository. The public installer and production backend still need a release check. The December Windows run covered the batch launcher only. Linux and Cowork have no December run.
 
