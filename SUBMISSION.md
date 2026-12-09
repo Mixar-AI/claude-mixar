@@ -79,4 +79,4 @@ credentials.
 
 ## Release and portal status
 
-The November plugin used the desktop’s image/video restriction. This review needs the broader `claude_scene_tools_v1` capability and its matching backend behavior. See [verification](VERIFICATION.md) for the builds tested. After release, revalidate the intended commit and request another review when the portal allows it. Keep automatic publishing off until the released desktop and backend have been verified together.
+Mixar Desktop 4.5.7 and backend 3.3.20 now serve the scene-only connection in production. The 0.2.1 package passed the macOS connection check. Revalidate read-only behavior and UI opt-in after the companion fixes ship, then request another review when the portal allows it. Keep automatic publishing off pending that check and Anthropic’s eligibility decision. [Verification](VERIFICATION.md)

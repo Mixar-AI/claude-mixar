@@ -1,5 +1,15 @@
 # Verification
 
+## Plugin 0.2.1 with public Mixar 4.5.7, December 9, 2026
+
+Plugin commit `e6b3f2df39b44e2836f085c8df35be6eac4fc2e8` launched the installed, signature-verified arm64 Mixar 4.5.7 app’s scene connector. The signed-in production backend reported version 3.3.20. With native interface control enabled, the connection exposed 65 tools, omitted generation submissions and UI actions, and answered `mixar_status` as connected. [Release smoke and source revisions](docs/qa/2026-12-09/release-smoke.json)
+
+The released backend still uses the edit path for some read-only calls and labels six image-capture tools as read-only. The released desktop can also suggest disabled interface tools in catalog search. Hold the directory resubmission until the backend and desktop corrections ship and their checks pass on the production release.
+
+With backend change `75dd68414` and desktop change `6895b60ce`, every one of the 35 tools marked read-only preserved the isolated QA project, scene, operation history and all 69 database tables. The six capture tools now disclose their side effects. The candidate also refused direct and scripted generation in all six categories, created and rendered the test mesh, queued zero jobs and preserved both fixture credits. [Scene and generation replay](docs/qa/2026-12-09/candidate-scene.json) · [Candidate read-only results](docs/qa/2026-12-09/candidate-read-only.json)
+
+The production smoke covered macOS. Cowork, Windows and Linux end-to-end coverage for this version and Anthropic Verified eligibility still require confirmation.
+
 ## Claude directory changes, December 7, 2026
 
 | Check | Result |

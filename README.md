@@ -85,7 +85,7 @@ This plugin is an adapter: it stores no data and sends nothing itself. Everythin
 
 | Platform | Status | Launcher the plugin starts |
 |----------|--------|----------------------------|
-| macOS | Version 0.2.0 verified with local companion builds, including a scene edit, render and Claude Code consent check | `~/.mixar/connector/mixar-mcp` |
+| macOS | 0.2.1 connected to the public 4.5.7 release. See [verification](VERIFICATION.md) for the separate scene and consent checks | `~/.mixar/connector/mixar-mcp` |
 | Linux | Expected to work, not yet verified | `~/.mixar/connector/mixar-mcp` (written when Mixar first runs) |
 | Windows | Version 0.2.0 launcher verified in native cmd.exe. The November 12 end-to-end run used the earlier plugin | `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd` |
 
