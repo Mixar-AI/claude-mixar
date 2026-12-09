@@ -9,13 +9,13 @@ The plugin has two parts:
 
 ## Requirements
 
-- The Mixar desktop app on macOS or Windows (Linux is expected to work but is not yet verified), with a Mixar account signed in and **Connect MCP** turned on. Both are done once in Mixar's interface.
+- Mixar Desktop 4.5.7 or later on macOS or Windows (Linux is expected to work but is not yet verified), with a Mixar account signed in and **Connect MCP** turned on. Both are done once in Mixar's interface.
 - Claude running on the same computer as Mixar: Claude Code (terminal, IDE extensions or the desktop app's Code tab), or a Cowork session that runs on your computer. Chat on claude.ai, in the desktop app and on mobile does not start local MCP servers, so it cannot use this plugin.
 - An internet connection: Mixar's tools run through Mixar's backend under your account.
 
 You do not need a Mixar API key, a token or a separate Python or Node.js installation. The launcher runs on the Python that ships inside Mixar.
 
-Version 0.2.0 requires the matching Mixar desktop release and backend deployment. The plugin checks for `claude_scene_tools_v1` in the installed connector record and requests that mode at startup. On December 7 the companion builds passed local end-to-end testing. The previously released connector advertised only `hide_media_generation`, and the plugin refused to start with it. See the [verification results](VERIFICATION.md).
+Mixar Desktop 4.5.7 includes the scene-only connector. The plugin checks for `claude_scene_tools_v1` in the installed connector record and requests that mode at startup. If the capability is missing, update Mixar, open it once and reconnect Claude. See the [verification results](VERIFICATION.md).
 
 ## Set up
 
