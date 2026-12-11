@@ -1,5 +1,21 @@
 # Verification
 
+## Plugin 0.2.3 on released Mixar 4.5.10 and backend 3.3.24
+
+Plugin 0.2.3 requires Mixar Desktop 4.5.10. The launcher scripts and `.mcp.json` are unchanged from 0.2.2. The checks ran on December 11 in an isolated Linux QA sandbox: an app built from the 4.5.10 release, whose connector source is identical to the public [mixar-app v4.5.10](https://github.com/Mixar-AI/mixar-app/tree/v4.5.10) tag, and a disposable copy of backend 3.3.24. [Revisions and counts](docs/qa/0.2.3/release-smoke.json) · [Requests and responses](docs/qa/0.2.3/review-findings.json)
+
+The scene-only connection listed 64 tools with interface control on and 62 with it off. Generation submissions and `mixar_ui_act` were absent from both. [Full tools/list](docs/qa/0.2.3/tools-list.json) · [Interface control off](docs/qa/0.2.3/tools-list-ui-off.json)
+
+Three behaviors that 0.2.2 worked around are fixed in this release:
+
+- **Read-only inspections leave the project untouched.** Fifteen read-only scene inspections on a saved project left its dirty flag, saved file hash and operation history unchanged. One script edit, run as a control, changed all three.
+- **Image captures are no longer labeled read-only.** `render_viewport`, `inspect_mesh_seams`, `inspect_uv_map`, `inspect_moodboard_image`, `view_moodboard_video` and `view_image` carry `readOnlyHint: false` because they can store image references.
+- **Disabled interface tools are not suggested.** With interface control off, `mixar_ui_observe` and `mixar_ui_wait` are absent from `tools/list` and from every catalog answer, and a direct call is refused.
+
+Two further changes: `read_agent_history` is not available on this connection (absent from the list and the catalog, direct call refused), and read-only tools send no usage analytics. The read-only and refused calls in this run produced no analytics event. One script edit produced one.
+
+The generation refusals and scene edit replay from 0.2.2 were not repeated. No capture was taken through an installed production app. Cowork and native macOS and Windows host runs on 0.2.3 are outstanding.
+
 ## Plugin 0.2.2 on released Mixar 4.5.7 and backend 3.3.20
 
 On December 9 the packaged launcher connected to the signed public macOS app and production backend. The scene-only connection exposed 65 tools with UI control enabled. Generation submissions, UI actions and the server playbook were absent. [Full production tools/list](docs/qa/0.2.2/tools-list.json) · [Release SHAs and connection checks](docs/qa/0.2.2/release-smoke.json)

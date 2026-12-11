@@ -1,0 +1,3843 @@
+{
+  "plugin": "claude",
+  "date": "2026-12-12 (IST); captures ran 2026-12-11 19:15-19:28 UTC",
+  "platform": "Linux x86_64 (kernel 7.0.0-1021-aws), isolated Mixar QA sandbox, NVIDIA L4",
+  "client_info": {
+    "name": "claude-code",
+    "version": "2.1.0"
+  },
+  "mcp_server": "mixar",
+  "launcher_command": [
+    "<plugin root>/scripts/mixar-mcp"
+  ],
+  "launcher_cwd": "<plugin root>",
+  "initialize_response": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "capabilities": {
+        "experimental": {},
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "protocolVersion": "2025-11-25",
+      "serverInfo": {
+        "name": "Mixar",
+        "version": "1"
+      }
+    }
+  },
+  "app_settings": {
+    "before": {
+      "share_usage_data": true,
+      "ui_control": false,
+      "mcp_enabled": true,
+      "connected": true,
+      "signed_in": true
+    },
+    "after": {
+      "share_usage_data": true,
+      "ui_control": false,
+      "mcp_enabled": true,
+      "connected": true,
+      "signed_in": true
+    }
+  },
+  "findings": [
+    {
+      "finding": "1: read-only tools sent analytics",
+      "this_connection_in_this_capture": {
+        "note": "Share Usage Data on. Calls made through this plugin's launcher in this capture (catalog queries, mixar_ui_observe with UI control on and refused with it off, the refused read_agent_history, 15 read-only scene inspections on a saved project) and every mcp.tool_called event the backend's analytics sink received with this connection's mcp_client over the whole sandbox session. For openai that list also holds CONNECT-23's own state-changing calls (same client name, mcp_client codex); none is a read-only tool or a refused call.",
+        "sink_events_during_capture_window": [],
+        "sink_events_whole_session_for_this_mcp_client": [
+          {
+            "t": 1797016732.9407666,
+            "surface": "backend",
+            "tool": "execute_bpy_script",
+            "status": "ok",
+            "mcp_client": "claude-code"
+          }
+        ]
+      },
+      "connect_23": {
+        "covers": "the OpenAI per-operation connection (--generation-operations, codex-mcp-client) and the plain connection; it does not run the Claude scene connection",
+        "runs": [
+          {
+            "run": "run1",
+            "runner_status": "needs_review",
+            "runner_reason": "state checks passed; inspect screenshots against the case contract",
+            "seconds": 197.439,
+            "checks_passed": 17,
+            "checks_total": 17,
+            "checks": {
+              "operations.read_only_tools_send_no_event": true,
+              "operations.not_offered_tools_are_refused": true,
+              "operations.not_offered_tools_send_no_event": true,
+              "operations.state_changing_tools_send_one_event_each": true,
+              "operations.share_usage_data_off_sends_no_event": true,
+              "plain.read_only_tools_send_no_event": true,
+              "plain.not_offered_tools_are_refused": true,
+              "plain.not_offered_tools_send_no_event": true,
+              "plain.state_changing_tools_send_one_event_each": true,
+              "plain.share_usage_data_off_sends_no_event": true,
+              "unchosen.operations.no_interface_input_tool_before_an_app_is_chosen": true,
+              "unchosen.operations.control_tools_appear_once_the_app_is_chosen": true,
+              "unchosen.operations.the_second_app_was_only_asked_for_its_health": true,
+              "unchosen.plain.no_interface_input_tool_before_an_app_is_chosen": true,
+              "unchosen.plain.control_tools_appear_once_the_app_is_chosen": true,
+              "unchosen.plain.the_second_app_was_only_asked_for_its_health": true,
+              "no_generation_job_or_submission": true
+            },
+            "observed_surfaces": [
+              "desktop",
+              "backend"
+            ],
+            "backend_events": "read from the sink at http://qa-backend:9911/events",
+            "connections": {
+              "operations": {
+                "client_info": {
+                  "name": "codex-mcp-client",
+                  "version": "0.160.0"
+                },
+                "launcher_flags": [
+                  "--generation-operations"
+                ],
+                "tools_listed": 115,
+                "read_only_tools_advertised": 61,
+                "read_only_tools_called": 59,
+                "read_only_tools_not_called": [
+                  "search_asset_library",
+                  "search_documentation"
+                ],
+                "read_only_mcp_tool_called_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "refused_not_offered_calls": {
+                  "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "enqueue_generation": "Mixar rejected the tool call: Unknown Mixar tool"
+                },
+                "refused_calls_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "state_changing_events": {
+                  "backend:execute_bpy_script": 2,
+                  "desktop:mixar_scene_close": 1,
+                  "desktop:mixar_scene_new": 1,
+                  "desktop:mixar_ui_context": 1
+                },
+                "state_changing_event_rows": [
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_new",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_close",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_ui_context",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "invalid_arguments",
+                    "client": "codex"
+                  }
+                ],
+                "share_usage_data_off": {
+                  "reads": 4,
+                  "state_changing_calls": 5,
+                  "events": {
+                    "desktop": 0,
+                    "backend": 0
+                  }
+                }
+              },
+              "plain": {
+                "client_info": {
+                  "name": "mixar-qa-harness-hide-media",
+                  "version": "1"
+                },
+                "launcher_flags": [],
+                "tools_listed": 75,
+                "read_only_tools_advertised": 47,
+                "read_only_tools_called": 45,
+                "read_only_tools_not_called": [
+                  "search_asset_library",
+                  "search_documentation"
+                ],
+                "read_only_mcp_tool_called_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "refused_not_offered_calls": {
+                  "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "queue_image_gen": "Mixar rejected the tool call: Unknown Mixar tool"
+                },
+                "refused_calls_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "state_changing_events": {
+                  "backend:execute_bpy_script": 2,
+                  "desktop:mixar_scene_close": 1,
+                  "desktop:mixar_scene_new": 1,
+                  "desktop:mixar_ui_context": 1
+                },
+                "state_changing_event_rows": [
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_new",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_close",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_ui_context",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "invalid_arguments",
+                    "client": "other"
+                  }
+                ],
+                "share_usage_data_off": {
+                  "reads": 4,
+                  "state_changing_calls": 5,
+                  "events": {
+                    "desktop": 0,
+                    "backend": 0
+                  }
+                }
+              }
+            },
+            "jobs_and_submissions": {
+              "new_jobs": [],
+              "caught": []
+            },
+            "share_usage_data": {
+              "before": true,
+              "restored_to": true
+            },
+            "connect_preferences": {
+              "before": {
+                "mcp_enabled": false,
+                "mcp_ui_control": false
+              },
+              "restored_to": {
+                "mcp_enabled": false,
+                "mcp_ui_control": false
+              }
+            },
+            "files": {
+              "report": "connect-23/run1/out/report.json",
+              "sink": "connect-23/run1/out/case-CONNECT-23/posthog-sink.jsonl",
+              "evidence": "connect-23/run1/out/case-CONNECT-23/evidence.json"
+            }
+          },
+          {
+            "run": "run2",
+            "runner_status": "needs_review",
+            "runner_reason": "state checks passed; inspect screenshots against the case contract",
+            "seconds": 188.22,
+            "checks_passed": 17,
+            "checks_total": 17,
+            "checks": {
+              "operations.read_only_tools_send_no_event": true,
+              "operations.not_offered_tools_are_refused": true,
+              "operations.not_offered_tools_send_no_event": true,
+              "operations.state_changing_tools_send_one_event_each": true,
+              "operations.share_usage_data_off_sends_no_event": true,
+              "plain.read_only_tools_send_no_event": true,
+              "plain.not_offered_tools_are_refused": true,
+              "plain.not_offered_tools_send_no_event": true,
+              "plain.state_changing_tools_send_one_event_each": true,
+              "plain.share_usage_data_off_sends_no_event": true,
+              "unchosen.operations.no_interface_input_tool_before_an_app_is_chosen": true,
+              "unchosen.operations.control_tools_appear_once_the_app_is_chosen": true,
+              "unchosen.operations.the_second_app_was_only_asked_for_its_health": true,
+              "unchosen.plain.no_interface_input_tool_before_an_app_is_chosen": true,
+              "unchosen.plain.control_tools_appear_once_the_app_is_chosen": true,
+              "unchosen.plain.the_second_app_was_only_asked_for_its_health": true,
+              "no_generation_job_or_submission": true
+            },
+            "observed_surfaces": [
+              "desktop",
+              "backend"
+            ],
+            "backend_events": "read from the sink at http://qa-backend:9911/events",
+            "connections": {
+              "operations": {
+                "client_info": {
+                  "name": "codex-mcp-client",
+                  "version": "0.160.0"
+                },
+                "launcher_flags": [
+                  "--generation-operations"
+                ],
+                "tools_listed": 115,
+                "read_only_tools_advertised": 61,
+                "read_only_tools_called": 59,
+                "read_only_tools_not_called": [
+                  "search_asset_library",
+                  "search_documentation"
+                ],
+                "read_only_mcp_tool_called_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "refused_not_offered_calls": {
+                  "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "enqueue_generation": "Mixar rejected the tool call: Unknown Mixar tool"
+                },
+                "refused_calls_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "state_changing_events": {
+                  "backend:execute_bpy_script": 2,
+                  "desktop:mixar_scene_close": 1,
+                  "desktop:mixar_scene_new": 1,
+                  "desktop:mixar_ui_context": 1
+                },
+                "state_changing_event_rows": [
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_new",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_close",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_ui_context",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "ok",
+                    "client": "codex"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "invalid_arguments",
+                    "client": "codex"
+                  }
+                ],
+                "share_usage_data_off": {
+                  "reads": 4,
+                  "state_changing_calls": 5,
+                  "events": {
+                    "desktop": 0,
+                    "backend": 0
+                  }
+                }
+              },
+              "plain": {
+                "client_info": {
+                  "name": "mixar-qa-harness-hide-media",
+                  "version": "1"
+                },
+                "launcher_flags": [],
+                "tools_listed": 75,
+                "read_only_tools_advertised": 47,
+                "read_only_tools_called": 45,
+                "read_only_tools_not_called": [
+                  "search_asset_library",
+                  "search_documentation"
+                ],
+                "read_only_mcp_tool_called_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "refused_not_offered_calls": {
+                  "read_agent_history": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "qa_connect22_no_such_tool": "Mixar rejected the tool call: Unknown Mixar tool",
+                  "queue_image_gen": "Mixar rejected the tool call: Unknown Mixar tool"
+                },
+                "refused_calls_events": {
+                  "desktop": 0,
+                  "backend": 0
+                },
+                "state_changing_events": {
+                  "backend:execute_bpy_script": 2,
+                  "desktop:mixar_scene_close": 1,
+                  "desktop:mixar_scene_new": 1,
+                  "desktop:mixar_ui_context": 1
+                },
+                "state_changing_event_rows": [
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_new",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_scene_close",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "desktop",
+                    "tool": "mixar_ui_context",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "ok",
+                    "client": "other"
+                  },
+                  {
+                    "surface": "backend",
+                    "tool": "execute_bpy_script",
+                    "status": "invalid_arguments",
+                    "client": "other"
+                  }
+                ],
+                "share_usage_data_off": {
+                  "reads": 4,
+                  "state_changing_calls": 5,
+                  "events": {
+                    "desktop": 0,
+                    "backend": 0
+                  }
+                }
+              }
+            },
+            "jobs_and_submissions": {
+              "new_jobs": [],
+              "caught": []
+            },
+            "share_usage_data": {
+              "before": true,
+              "restored_to": true
+            },
+            "connect_preferences": {
+              "before": {
+                "mcp_enabled": false,
+                "mcp_ui_control": false
+              },
+              "restored_to": {
+                "mcp_enabled": false,
+                "mcp_ui_control": false
+              }
+            },
+            "files": {
+              "report": "connect-23/run2/out/report.json",
+              "sink": "connect-23/run2/out/case-CONNECT-23/posthog-sink.jsonl",
+              "evidence": "connect-23/run2/out/case-CONNECT-23/evidence.json"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "finding": "2: the catalog listed UI input tools while UI control was off",
+      "ui_control_off": {
+        "tools_list_file": "tools-list-ui-off.json",
+        "tools_list_sha256": "0fb36ce643f670a8fc8489e5a57ab853aced6df5fae967b64c29c73708dd340b",
+        "tool_count": 62,
+        "listed_in_tools_list": {
+          "read_agent_history": false,
+          "mixar_ui_observe": false,
+          "mixar_ui_act": false,
+          "mixar_ui_wait": false
+        },
+        "mixar_ui_tools_listed": [
+          "mixar_ui_call_status",
+          "mixar_ui_context"
+        ],
+        "catalog_calls_naming_a_ui_input_tool": [],
+        "mixar_tool_catalog_calls": [
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "88931982-78d5-40d6-9778-08034282595b",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "88931982-78d5-40d6-9778-08034282595b"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"rules\": 4, \"scene\": 10, \"assets\": 5, \"moodboard\": 5, \"build\": 4, \"delivery\": 5, \"history\": 4, \"materials\": 6, \"verify\": 6, \"account\": 5, \"ui\": 2, \"scenes\": 6}, \"tools\": [{\"name\": \"add_rule\", \"domain\": \"rules\", \"summary\": \"Save a user-requested standing preference.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"ancestors\", \"domain\": \"scene\", \"summary\": \"Return the parent chain from an object up to its top-level root.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"append_library_asset\", \"domain\": \"assets\", \"summary\": \"Append ONE library asset into the scene you are building in, already textured.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"arrange_moodboard_grid\", \"domain\": \"moodboard\", \"summary\": \"Reposition free moodboard images into a non-overlapping grid without scaling; inference-node media is never moved.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"children\", \"domain\": \"scene\", \"summary\": \"Return the direct children of ONE object in the Outliner hierarchy.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"crop_moodboard_image\", \"domain\": \"moodboard\", \"summary\": \"Crop part of a moodboard image (e.g.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"descendants\", \"domain\": \"scene\", \"summary\": \"Return all descendants in the full subtree under ONE object.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"describe_object\", \"domain\": \"scene\", \"summary\": \"Return one object's type, root, collection, parent, child count, and direct children.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"execute_bpy_script\", \"domain\": \"build\", \"summary\": \"Ask the user before running a Python script inside Mixar.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"export_asset\", \"domain\": \"delivery\", \"summary\": \"Ask the user before overwriting a file.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"export_moodboard_images\", \"domain\": \"delivery\", \"summary\": \"Ask the user before overwriting a file.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"export_scene\", \"domain\": \"delivery\", \"summary\": \"Ask the user before overwriting a file.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"get_object_details\", \"domain\": \"scene\", \"summary\": \"Fetch rich details for specific objects after choosing names from scene_overview or hierarchy traversal.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"get_operation\", \"domain\": \"history\", \"summary\": \"Fetch one operation record, including saved script content when available.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"get_paint_channels\", \"domain\": \"materials\", \"summary\": \"List the PBR channels on an object's Mixar Paint material: index, name (e.g.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"get_paint_layer_stack\", \"domain\": \"materials\", \"summary\": \"Inspect the layer indices, masks and visibility of existing Mixar Paint materials.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"import_terrain_asset\", \"domain\": \"assets\", \"summary\": \"Import ONE library asset into the scene you are building in.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_assembly\", \"domain\": \"scene\", \"summary\": \"Inspect a grouped asset as one assembly.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"inspect_geometry\", \"domain\": \"verify\", \"summary\": \"Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"inspect_mesh_seams\", \"domain\": \"verify\", \"summary\": \"Capture one mesh's marked seams in red on its isolated base mesh \\u2014 visual evidence, not a verdict, and changes nothing.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_moodboard_image\", \"domain\": \"moodboard\", \"summary\": \"Open a moodboard image for direct judgment before prompting or reporting (videos: view_moodboard_video).\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_spatial_constraints\", \"domain\": \"verify\", \"summary\": \"Measure support, mounting or clearance between existing objects (1-16 constraints); changes nothing.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"inspect_uv_map\", \"domain\": \"verify\", \"summary\": \"See a mesh's actual UV layout with labelled islands and face IDs.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"list_library_assets\", \"domain\": \"assets\", \"summary\": \"List the user's trained library assets by library: {no_library, total, truncated, libraries: [{library, count, assets: [{name, type}]}]}.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_moodboard_images\", \"domain\": \"moodboard\", \"summary\": \"List Moodboard media with stable names, dimensions and media types.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_operations\", \"domain\": \"history\", \"summary\": \"List recent recorded operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_rules\", \"domain\": \"rules\", \"summary\": \"Read saved global/project rules, including disabled rules and stable IDs.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_scene_meshes\", \"domain\": \"scene\", \"summary\": \"Find stable object names for mesh jobs such as retopology, rigging, segmentation, texturing, part decomposition and UV.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_terrain_assets\", \"domain\": \"assets\", \"summary\": \"List the ready-made vegetation / rock assets this deployment can import.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"measure_groups\", \"domain\": \"build\", \"summary\": \"Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_call_status\", \"domain\": \"account\", \"summary\": \"Recover a prior MCP mutation receipt by call_id, without executing or charging again.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_credit_balance\", \"domain\": \"account\", \"summary\": \"Read your available Mixar credits and MCP charging policy.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_status\", \"domain\": \"account\", \"summary\": \"Check the connected Mixar desktop and selected scene routing.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_tool_catalog\", \"domain\": \"account\", \"summary\": \"Index of Mixar tools by domain (name, one-line summary, cost), filtered by domain and/or a name/description query.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_tool_quote\", \"domain\": \"account\", \"summary\": \"Read the current credit price for an available scene tool.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"move_groups\", \"domain\": \"build\", \"summary\": \"Move WHOLE groups rigidly (every root of the collection gets the same transform) and return their re-measured boxes.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"operation_history_summary\", \"domain\": \"history\", \"summary\": \"Summarize recorded agent and manual user operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"operations_for_object\", \"domain\": \"history\", \"summary\": \"List operations that created, modified, deleted, or affected an object.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"place_camera\", \"domain\": \"build\", \"summary\": \"Create, position and AIM a camera, and (by default) make it the render camera.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"remove_paint_layer\", \"domain\": \"materials\", \"summary\": \"Remove a layer from the paint layer stack.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"remove_rule\", \"domain\": \"rules\", \"summary\": \"Permanently delete the rule with this stable ID, only at the user's request.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"render_scene_image\", \"domain\": \"delivery\", \"summary\": \"Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"render_scene_video\", \"domain\": \"delivery\", \"summary\": \"Start rendering the scene's existing animation to MP4 with its camera, materials and lighting; the desktop adds the video to Moodboard when finished.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"render_viewport\", \"domain\": \"verify\", \"summary\": \"Capture the scene: image ref + object/bounds summary.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"roots\", \"domain\": \"scene\", \"summary\": \"Return the top-level objects in the scene graph.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"scene_hierarchy\", \"domain\": \"scene\", \"summary\": \"The ENTIRE outliner hierarchy in ONE call: every root object with its nested children (name + type per node, material names on meshes).\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"scene_overview\", \"domain\": \"scene\", \"summary\": \"Compact scene orientation.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"search_asset_library\", \"domain\": \"assets\", \"summary\": \"Search the user's own trained 3D asset library by appearance before modelling an object they may already own.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"set_layer_channel_override\", \"domain\": \"materials\", \"summary\": \"Set a uniform scalar value for one PBR channel on a Mixar Paint layer, replacing what that channel would otherwise compute.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"set_paint_layer_parameters\", \"domain\": \"materials\", \"summary\": \"Edit layer-level parameters in the Mixar Paint layer stack.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"toggle_layer_visibility\", \"domain\": \"materials\", \"summary\": \"Toggle the visibility of a layer on or off.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"update_rule\", \"domain\": \"rules\", \"summary\": \"Change only the requested fields of the saved rule with this ID.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"view_image\", \"domain\": \"verify\", \"summary\": \"Show stored Mixar images again: viewport captures, renders, Moodboard images and crops.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"view_moodboard_video\", \"domain\": \"moodboard\", \"summary\": \"Watch a Moodboard VIDEO (e.g.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_context\", \"domain\": \"ui\", \"summary\": \"Read UI readiness and current/bound scene.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_call_status\", \"domain\": \"ui\", \"summary\": \"Recover a local UI action's durable receipt without executing it again.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scenes\", \"domain\": \"scenes\", \"summary\": \"List the open Mixar scene tabs: name, session id, state and which one is shown.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_new\", \"domain\": \"scenes\", \"summary\": \"Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_switch\", \"domain\": \"scenes\", \"summary\": \"Pin this connection to an existing scene tab by its session id from mixar_scenes and show it in the app.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_close\", \"domain\": \"scenes\", \"summary\": \"Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_projects\", \"domain\": \"scenes\", \"summary\": \"List the user's recent Mixar project files (name, folder, last modified, which is open) and whether the open file has unsaved changes.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_project_open\", \"domain\": \"scenes\", \"summary\": \"Open a recent project by its id from mixar_projects, replacing the open file, and pin this connection to its shown scene tab so later tools target it.\", \"read_only\": false, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "rules": 4,
+                      "scene": 10,
+                      "assets": 5,
+                      "moodboard": 5,
+                      "build": 4,
+                      "delivery": 5,
+                      "history": 4,
+                      "materials": 6,
+                      "verify": 6,
+                      "account": 5,
+                      "ui": 2,
+                      "scenes": 6
+                    },
+                    "tools": [
+                      {
+                        "name": "add_rule",
+                        "domain": "rules",
+                        "summary": "Save a user-requested standing preference.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "ancestors",
+                        "domain": "scene",
+                        "summary": "Return the parent chain from an object up to its top-level root.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "append_library_asset",
+                        "domain": "assets",
+                        "summary": "Append ONE library asset into the scene you are building in, already textured.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "arrange_moodboard_grid",
+                        "domain": "moodboard",
+                        "summary": "Reposition free moodboard images into a non-overlapping grid without scaling; inference-node media is never moved.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "children",
+                        "domain": "scene",
+                        "summary": "Return the direct children of ONE object in the Outliner hierarchy.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "crop_moodboard_image",
+                        "domain": "moodboard",
+                        "summary": "Crop part of a moodboard image (e.g.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "descendants",
+                        "domain": "scene",
+                        "summary": "Return all descendants in the full subtree under ONE object.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "describe_object",
+                        "domain": "scene",
+                        "summary": "Return one object's type, root, collection, parent, child count, and direct children.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "execute_bpy_script",
+                        "domain": "build",
+                        "summary": "Ask the user before running a Python script inside Mixar.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "export_asset",
+                        "domain": "delivery",
+                        "summary": "Ask the user before overwriting a file.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "export_moodboard_images",
+                        "domain": "delivery",
+                        "summary": "Ask the user before overwriting a file.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "export_scene",
+                        "domain": "delivery",
+                        "summary": "Ask the user before overwriting a file.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_object_details",
+                        "domain": "scene",
+                        "summary": "Fetch rich details for specific objects after choosing names from scene_overview or hierarchy traversal.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_operation",
+                        "domain": "history",
+                        "summary": "Fetch one operation record, including saved script content when available.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_paint_channels",
+                        "domain": "materials",
+                        "summary": "List the PBR channels on an object's Mixar Paint material: index, name (e.g.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_paint_layer_stack",
+                        "domain": "materials",
+                        "summary": "Inspect the layer indices, masks and visibility of existing Mixar Paint materials.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "import_terrain_asset",
+                        "domain": "assets",
+                        "summary": "Import ONE library asset into the scene you are building in.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_assembly",
+                        "domain": "scene",
+                        "summary": "Inspect a grouped asset as one assembly.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_geometry",
+                        "domain": "verify",
+                        "summary": "Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_mesh_seams",
+                        "domain": "verify",
+                        "summary": "Capture one mesh's marked seams in red on its isolated base mesh — visual evidence, not a verdict, and changes nothing.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_moodboard_image",
+                        "domain": "moodboard",
+                        "summary": "Open a moodboard image for direct judgment before prompting or reporting (videos: view_moodboard_video).",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_spatial_constraints",
+                        "domain": "verify",
+                        "summary": "Measure support, mounting or clearance between existing objects (1-16 constraints); changes nothing.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_uv_map",
+                        "domain": "verify",
+                        "summary": "See a mesh's actual UV layout with labelled islands and face IDs.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_library_assets",
+                        "domain": "assets",
+                        "summary": "List the user's trained library assets by library: {no_library, total, truncated, libraries: [{library, count, assets: [{name, type}]}]}.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_moodboard_images",
+                        "domain": "moodboard",
+                        "summary": "List Moodboard media with stable names, dimensions and media types.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_operations",
+                        "domain": "history",
+                        "summary": "List recent recorded operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_rules",
+                        "domain": "rules",
+                        "summary": "Read saved global/project rules, including disabled rules and stable IDs.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_scene_meshes",
+                        "domain": "scene",
+                        "summary": "Find stable object names for mesh jobs such as retopology, rigging, segmentation, texturing, part decomposition and UV.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_terrain_assets",
+                        "domain": "assets",
+                        "summary": "List the ready-made vegetation / rock assets this deployment can import.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "measure_groups",
+                        "domain": "build",
+                        "summary": "Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_call_status",
+                        "domain": "account",
+                        "summary": "Recover a prior MCP mutation receipt by call_id, without executing or charging again.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_credit_balance",
+                        "domain": "account",
+                        "summary": "Read your available Mixar credits and MCP charging policy.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_status",
+                        "domain": "account",
+                        "summary": "Check the connected Mixar desktop and selected scene routing.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_tool_catalog",
+                        "domain": "account",
+                        "summary": "Index of Mixar tools by domain (name, one-line summary, cost), filtered by domain and/or a name/description query.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_tool_quote",
+                        "domain": "account",
+                        "summary": "Read the current credit price for an available scene tool.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "move_groups",
+                        "domain": "build",
+                        "summary": "Move WHOLE groups rigidly (every root of the collection gets the same transform) and return their re-measured boxes.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operation_history_summary",
+                        "domain": "history",
+                        "summary": "Summarize recorded agent and manual user operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operations_for_object",
+                        "domain": "history",
+                        "summary": "List operations that created, modified, deleted, or affected an object.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "place_camera",
+                        "domain": "build",
+                        "summary": "Create, position and AIM a camera, and (by default) make it the render camera.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "remove_paint_layer",
+                        "domain": "materials",
+                        "summary": "Remove a layer from the paint layer stack.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "remove_rule",
+                        "domain": "rules",
+                        "summary": "Permanently delete the rule with this stable ID, only at the user's request.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_scene_image",
+                        "domain": "delivery",
+                        "summary": "Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_scene_video",
+                        "domain": "delivery",
+                        "summary": "Start rendering the scene's existing animation to MP4 with its camera, materials and lighting; the desktop adds the video to Moodboard when finished.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_viewport",
+                        "domain": "verify",
+                        "summary": "Capture the scene: image ref + object/bounds summary.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "roots",
+                        "domain": "scene",
+                        "summary": "Return the top-level objects in the scene graph.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "scene_hierarchy",
+                        "domain": "scene",
+                        "summary": "The ENTIRE outliner hierarchy in ONE call: every root object with its nested children (name + type per node, material names on meshes).",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "scene_overview",
+                        "domain": "scene",
+                        "summary": "Compact scene orientation.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "search_asset_library",
+                        "domain": "assets",
+                        "summary": "Search the user's own trained 3D asset library by appearance before modelling an object they may already own.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "set_layer_channel_override",
+                        "domain": "materials",
+                        "summary": "Set a uniform scalar value for one PBR channel on a Mixar Paint layer, replacing what that channel would otherwise compute.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "set_paint_layer_parameters",
+                        "domain": "materials",
+                        "summary": "Edit layer-level parameters in the Mixar Paint layer stack.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "toggle_layer_visibility",
+                        "domain": "materials",
+                        "summary": "Toggle the visibility of a layer on or off.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "update_rule",
+                        "domain": "rules",
+                        "summary": "Change only the requested fields of the saved rule with this ID.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "view_image",
+                        "domain": "verify",
+                        "summary": "Show stored Mixar images again: viewport captures, renders, Moodboard images and crops.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "view_moodboard_video",
+                        "domain": "moodboard",
+                        "summary": "Watch a Moodboard VIDEO (e.g.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_context",
+                        "domain": "ui",
+                        "summary": "Read UI readiness and current/bound scene.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_call_status",
+                        "domain": "ui",
+                        "summary": "Recover a local UI action's durable receipt without executing it again.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scenes",
+                        "domain": "scenes",
+                        "summary": "List the open Mixar scene tabs: name, session id, state and which one is shown.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_new",
+                        "domain": "scenes",
+                        "summary": "Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_switch",
+                        "domain": "scenes",
+                        "summary": "Pin this connection to an existing scene tab by its session id from mixar_scenes and show it in the app.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_close",
+                        "domain": "scenes",
+                        "summary": "Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_projects",
+                        "domain": "scenes",
+                        "summary": "List the user's recent Mixar project files (name, folder, last modified, which is open) and whether the open file has unsaved changes.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_project_open",
+                        "domain": "scenes",
+                        "summary": "Open a recent project by its id from mixar_projects, replacing the open file, and pin this connection to its shown scene tab so later tools target it.",
+                        "read_only": false,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "domain": "ui"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 4,
+              "result": {
+                "_meta": {
+                  "mixar/request-id": "cac980bb-b83d-4d1f-ba5f-28fc4902729d",
+                  "mixar/usage": {
+                    "call_id": "cac980bb-b83d-4d1f-ba5f-28fc4902729d",
+                    "status": "succeeded",
+                    "surface": "local_ui",
+                    "invocation_credits": 0,
+                    "credits_charged": 0
+                  }
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"ui\": 2}, \"tools\": [{\"name\": \"mixar_ui_context\", \"domain\": \"ui\", \"summary\": \"Read UI readiness and current/bound scene.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_call_status\", \"domain\": \"ui\", \"summary\": \"Recover a local UI action's durable receipt without executing it again.\", \"read_only\": true, \"credits\": \"free.\"}]}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "ui": 2
+                    },
+                    "tools": [
+                      {
+                        "name": "mixar_ui_context",
+                        "domain": "ui",
+                        "summary": "Read UI readiness and current/bound scene.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_call_status",
+                        "domain": "ui",
+                        "summary": "Recover a local UI action's durable receipt without executing it again.",
+                        "read_only": true,
+                        "credits": "free."
+                      }
+                    ]
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "click"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 5,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "dcd3881e-0265-45b9-8564-4a02a82447e9",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "dcd3881e-0265-45b9-8564-4a02a82447e9"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "history"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 6,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "278d1677-2032-4b8b-986f-fdfcafeb1a5f",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "278d1677-2032-4b8b-986f-fdfcafeb1a5f"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"history\": 1, \"scenes\": 1}, \"tools\": [{\"name\": \"operation_history_summary\", \"domain\": \"history\", \"summary\": \"Summarize recorded agent and manual user operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_close\", \"domain\": \"scenes\", \"summary\": \"Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.\", \"read_only\": false, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "history": 1,
+                      "scenes": 1
+                    },
+                    "tools": [
+                      {
+                        "name": "operation_history_summary",
+                        "domain": "history",
+                        "summary": "Summarize recorded agent and manual user operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_close",
+                        "domain": "scenes",
+                        "summary": "Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.",
+                        "read_only": false,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "observe"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "f4e1af48-0bb1-4c9f-a340-cbb338bcd7e2",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "f4e1af48-0bb1-4c9f-a340-cbb338bcd7e2"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "ui"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 4,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "6fa86d06-f87a-4291-9449-eb7b68e152d2",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "6fa86d06-f87a-4291-9449-eb7b68e152d2"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"assets\": 3, \"build\": 2, \"verify\": 1, \"delivery\": 1, \"ui\": 2, \"scenes\": 1}, \"tools\": [{\"name\": \"append_library_asset\", \"domain\": \"assets\", \"summary\": \"Append ONE library asset into the scene you are building in, already textured.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"execute_bpy_script\", \"domain\": \"build\", \"summary\": \"Ask the user before running a Python script inside Mixar.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"import_terrain_asset\", \"domain\": \"assets\", \"summary\": \"Import ONE library asset into the scene you are building in.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_geometry\", \"domain\": \"verify\", \"summary\": \"Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"measure_groups\", \"domain\": \"build\", \"summary\": \"Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"render_scene_image\", \"domain\": \"delivery\", \"summary\": \"Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"search_asset_library\", \"domain\": \"assets\", \"summary\": \"Search the user's own trained 3D asset library by appearance before modelling an object they may already own.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_context\", \"domain\": \"ui\", \"summary\": \"Read UI readiness and current/bound scene.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_call_status\", \"domain\": \"ui\", \"summary\": \"Recover a local UI action's durable receipt without executing it again.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_new\", \"domain\": \"scenes\", \"summary\": \"Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.\", \"read_only\": false, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "assets": 3,
+                      "build": 2,
+                      "verify": 1,
+                      "delivery": 1,
+                      "ui": 2,
+                      "scenes": 1
+                    },
+                    "tools": [
+                      {
+                        "name": "append_library_asset",
+                        "domain": "assets",
+                        "summary": "Append ONE library asset into the scene you are building in, already textured.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "execute_bpy_script",
+                        "domain": "build",
+                        "summary": "Ask the user before running a Python script inside Mixar.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "import_terrain_asset",
+                        "domain": "assets",
+                        "summary": "Import ONE library asset into the scene you are building in.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_geometry",
+                        "domain": "verify",
+                        "summary": "Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "measure_groups",
+                        "domain": "build",
+                        "summary": "Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_scene_image",
+                        "domain": "delivery",
+                        "summary": "Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "search_asset_library",
+                        "domain": "assets",
+                        "summary": "Search the user's own trained 3D asset library by appearance before modelling an object they may already own.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_context",
+                        "domain": "ui",
+                        "summary": "Read UI readiness and current/bound scene.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_call_status",
+                        "domain": "ui",
+                        "summary": "Recover a local UI action's durable receipt without executing it again.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_new",
+                        "domain": "scenes",
+                        "summary": "Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.",
+                        "read_only": false,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "interface"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 5,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "8a062de8-d8c7-4cb5-bd8a-662255eab424",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "8a062de8-d8c7-4cb5-bd8a-662255eab424"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "mixar_ui_act"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 6,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "ce19d831-beeb-4c58-b4ae-7c796c6a99f5",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "ce19d831-beeb-4c58-b4ae-7c796c6a99f5"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "read_agent_history"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 7,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "b63d349b-1c96-4dd3-b751-54fef50e08f4",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "b63d349b-1c96-4dd3-b751-54fef50e08f4"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "domain": "history"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 8,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "12db0ee8-bc29-4707-8a7e-57f2dbb60f09",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "12db0ee8-bc29-4707-8a7e-57f2dbb60f09"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"history\": 4}, \"tools\": [{\"name\": \"get_operation\", \"domain\": \"history\", \"summary\": \"Fetch one operation record, including saved script content when available.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_operations\", \"domain\": \"history\", \"summary\": \"List recent recorded operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"operation_history_summary\", \"domain\": \"history\", \"summary\": \"Summarize recorded agent and manual user operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"operations_for_object\", \"domain\": \"history\", \"summary\": \"List operations that created, modified, deleted, or affected an object.\", \"read_only\": true, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "history": 4
+                    },
+                    "tools": [
+                      {
+                        "name": "get_operation",
+                        "domain": "history",
+                        "summary": "Fetch one operation record, including saved script content when available.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_operations",
+                        "domain": "history",
+                        "summary": "List recent recorded operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operation_history_summary",
+                        "domain": "history",
+                        "summary": "Summarize recorded agent and manual user operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operations_for_object",
+                        "domain": "history",
+                        "summary": "List operations that created, modified, deleted, or affected an object.",
+                        "read_only": true,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          }
+        ],
+        "mixar_ui_observe_direct_call": {
+          "request": {
+            "method": "tools/call",
+            "params": {
+              "name": "mixar_ui_observe",
+              "arguments": {
+                "image": false,
+                "limit": 2
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 7,
+            "result": {
+              "_meta": {
+                "mixar/request-id": "d8103a07-68ff-4d8d-8b6f-f375c862836b",
+                "mixar/usage": {
+                  "call_id": "d8103a07-68ff-4d8d-8b6f-f375c862836b",
+                  "status": "failed",
+                  "surface": "local_ui",
+                  "invocation_credits": 0,
+                  "credits_charged": 0,
+                  "generation_credits": null,
+                  "generation_billing": "existing_job_queue"
+                }
+              },
+              "content": [
+                {
+                  "text": "{\"result\": {\"error_type\": \"ui_control_off\", \"error\": \"Interface control is off, so Mixar's interface cannot be inspected or clicked. To use it, ask the user to turn on 'Let AI apps control Mixar's interface' in the profile menu > Connect MCP. Scene work uses the scene tools; mixar_ui_context reports whether they are available\"}}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "result": {
+                  "error_type": "ui_control_off",
+                  "error": "Interface control is off, so Mixar's interface cannot be inspected or clicked. To use it, ask the user to turn on 'Let AI apps control Mixar's interface' in the profile menu > Connect MCP. Scene work uses the scene tools; mixar_ui_context reports whether they are available"
+                }
+              }
+            }
+          },
+          "refused": true,
+          "refusal_text": "{\"result\": {\"error_type\": \"ui_control_off\", \"error\": \"Interface control is off, so Mixar's interface cannot be inspected or clicked. To use it, ask the user to turn on 'Let AI apps control Mixar's interface' in the profile menu > Connect MCP. Scene work uses the scene tools; mixar_ui_context reports whether they are available\"}}"
+        }
+      },
+      "ui_control_on": {
+        "tools_list_file": "tools-list.json",
+        "tools_list_sha256": "b90c37c907e873110fc78034f83ce08f6735417f7403f2e31be97e518dfa09ba",
+        "tool_count": 64,
+        "listed_in_tools_list": {
+          "read_agent_history": false,
+          "mixar_ui_observe": true,
+          "mixar_ui_act": false,
+          "mixar_ui_wait": true
+        },
+        "mixar_ui_tools_listed": [
+          "mixar_ui_call_status",
+          "mixar_ui_context",
+          "mixar_ui_observe",
+          "mixar_ui_wait"
+        ],
+        "catalog_calls_naming_a_ui_input_tool": [
+          {
+            "arguments": {},
+            "named": [
+              "mixar_ui_observe",
+              "mixar_ui_wait"
+            ]
+          },
+          {
+            "arguments": {
+              "domain": "ui"
+            },
+            "named": [
+              "mixar_ui_observe",
+              "mixar_ui_wait"
+            ]
+          },
+          {
+            "arguments": {
+              "query": "observe"
+            },
+            "named": [
+              "mixar_ui_observe"
+            ]
+          },
+          {
+            "arguments": {
+              "query": "ui"
+            },
+            "named": [
+              "mixar_ui_observe",
+              "mixar_ui_wait"
+            ]
+          }
+        ],
+        "mixar_tool_catalog_calls": [
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {}
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "91ee6626-c6f4-4601-83b8-fbb36c6066c6",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "91ee6626-c6f4-4601-83b8-fbb36c6066c6"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"rules\": 4, \"scene\": 10, \"assets\": 5, \"moodboard\": 5, \"build\": 4, \"delivery\": 5, \"history\": 4, \"materials\": 6, \"verify\": 6, \"account\": 5, \"ui\": 4, \"scenes\": 6}, \"tools\": [{\"name\": \"add_rule\", \"domain\": \"rules\", \"summary\": \"Save a user-requested standing preference.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"ancestors\", \"domain\": \"scene\", \"summary\": \"Return the parent chain from an object up to its top-level root.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"append_library_asset\", \"domain\": \"assets\", \"summary\": \"Append ONE library asset into the scene you are building in, already textured.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"arrange_moodboard_grid\", \"domain\": \"moodboard\", \"summary\": \"Reposition free moodboard images into a non-overlapping grid without scaling; inference-node media is never moved.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"children\", \"domain\": \"scene\", \"summary\": \"Return the direct children of ONE object in the Outliner hierarchy.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"crop_moodboard_image\", \"domain\": \"moodboard\", \"summary\": \"Crop part of a moodboard image (e.g.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"descendants\", \"domain\": \"scene\", \"summary\": \"Return all descendants in the full subtree under ONE object.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"describe_object\", \"domain\": \"scene\", \"summary\": \"Return one object's type, root, collection, parent, child count, and direct children.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"execute_bpy_script\", \"domain\": \"build\", \"summary\": \"Ask the user before running a Python script inside Mixar.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"export_asset\", \"domain\": \"delivery\", \"summary\": \"Ask the user before overwriting a file.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"export_moodboard_images\", \"domain\": \"delivery\", \"summary\": \"Ask the user before overwriting a file.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"export_scene\", \"domain\": \"delivery\", \"summary\": \"Ask the user before overwriting a file.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"get_object_details\", \"domain\": \"scene\", \"summary\": \"Fetch rich details for specific objects after choosing names from scene_overview or hierarchy traversal.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"get_operation\", \"domain\": \"history\", \"summary\": \"Fetch one operation record, including saved script content when available.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"get_paint_channels\", \"domain\": \"materials\", \"summary\": \"List the PBR channels on an object's Mixar Paint material: index, name (e.g.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"get_paint_layer_stack\", \"domain\": \"materials\", \"summary\": \"Inspect the layer indices, masks and visibility of existing Mixar Paint materials.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"import_terrain_asset\", \"domain\": \"assets\", \"summary\": \"Import ONE library asset into the scene you are building in.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_assembly\", \"domain\": \"scene\", \"summary\": \"Inspect a grouped asset as one assembly.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"inspect_geometry\", \"domain\": \"verify\", \"summary\": \"Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"inspect_mesh_seams\", \"domain\": \"verify\", \"summary\": \"Capture one mesh's marked seams in red on its isolated base mesh \\u2014 visual evidence, not a verdict, and changes nothing.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_moodboard_image\", \"domain\": \"moodboard\", \"summary\": \"Open a moodboard image for direct judgment before prompting or reporting (videos: view_moodboard_video).\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_spatial_constraints\", \"domain\": \"verify\", \"summary\": \"Measure support, mounting or clearance between existing objects (1-16 constraints); changes nothing.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"inspect_uv_map\", \"domain\": \"verify\", \"summary\": \"See a mesh's actual UV layout with labelled islands and face IDs.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"list_library_assets\", \"domain\": \"assets\", \"summary\": \"List the user's trained library assets by library: {no_library, total, truncated, libraries: [{library, count, assets: [{name, type}]}]}.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_moodboard_images\", \"domain\": \"moodboard\", \"summary\": \"List Moodboard media with stable names, dimensions and media types.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_operations\", \"domain\": \"history\", \"summary\": \"List recent recorded operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_rules\", \"domain\": \"rules\", \"summary\": \"Read saved global/project rules, including disabled rules and stable IDs.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_scene_meshes\", \"domain\": \"scene\", \"summary\": \"Find stable object names for mesh jobs such as retopology, rigging, segmentation, texturing, part decomposition and UV.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_terrain_assets\", \"domain\": \"assets\", \"summary\": \"List the ready-made vegetation / rock assets this deployment can import.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"measure_groups\", \"domain\": \"build\", \"summary\": \"Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_call_status\", \"domain\": \"account\", \"summary\": \"Recover a prior MCP mutation receipt by call_id, without executing or charging again.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_credit_balance\", \"domain\": \"account\", \"summary\": \"Read your available Mixar credits and MCP charging policy.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_status\", \"domain\": \"account\", \"summary\": \"Check the connected Mixar desktop and selected scene routing.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_tool_catalog\", \"domain\": \"account\", \"summary\": \"Index of Mixar tools by domain (name, one-line summary, cost), filtered by domain and/or a name/description query.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_tool_quote\", \"domain\": \"account\", \"summary\": \"Read the current credit price for an available scene tool.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"move_groups\", \"domain\": \"build\", \"summary\": \"Move WHOLE groups rigidly (every root of the collection gets the same transform) and return their re-measured boxes.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"operation_history_summary\", \"domain\": \"history\", \"summary\": \"Summarize recorded agent and manual user operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"operations_for_object\", \"domain\": \"history\", \"summary\": \"List operations that created, modified, deleted, or affected an object.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"place_camera\", \"domain\": \"build\", \"summary\": \"Create, position and AIM a camera, and (by default) make it the render camera.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"remove_paint_layer\", \"domain\": \"materials\", \"summary\": \"Remove a layer from the paint layer stack.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"remove_rule\", \"domain\": \"rules\", \"summary\": \"Permanently delete the rule with this stable ID, only at the user's request.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"render_scene_image\", \"domain\": \"delivery\", \"summary\": \"Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"render_scene_video\", \"domain\": \"delivery\", \"summary\": \"Start rendering the scene's existing animation to MP4 with its camera, materials and lighting; the desktop adds the video to Moodboard when finished.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"render_viewport\", \"domain\": \"verify\", \"summary\": \"Capture the scene: image ref + object/bounds summary.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"roots\", \"domain\": \"scene\", \"summary\": \"Return the top-level objects in the scene graph.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"scene_hierarchy\", \"domain\": \"scene\", \"summary\": \"The ENTIRE outliner hierarchy in ONE call: every root object with its nested children (name + type per node, material names on meshes).\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"scene_overview\", \"domain\": \"scene\", \"summary\": \"Compact scene orientation.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"search_asset_library\", \"domain\": \"assets\", \"summary\": \"Search the user's own trained 3D asset library by appearance before modelling an object they may already own.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"set_layer_channel_override\", \"domain\": \"materials\", \"summary\": \"Set a uniform scalar value for one PBR channel on a Mixar Paint layer, replacing what that channel would otherwise compute.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"set_paint_layer_parameters\", \"domain\": \"materials\", \"summary\": \"Edit layer-level parameters in the Mixar Paint layer stack.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"toggle_layer_visibility\", \"domain\": \"materials\", \"summary\": \"Toggle the visibility of a layer on or off.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"update_rule\", \"domain\": \"rules\", \"summary\": \"Change only the requested fields of the saved rule with this ID.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"view_image\", \"domain\": \"verify\", \"summary\": \"Show stored Mixar images again: viewport captures, renders, Moodboard images and crops.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"view_moodboard_video\", \"domain\": \"moodboard\", \"summary\": \"Watch a Moodboard VIDEO (e.g.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_context\", \"domain\": \"ui\", \"summary\": \"Read UI readiness and current/bound scene.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_observe\", \"domain\": \"ui\", \"summary\": \"Inspect visible Mixar controls and regions.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_wait\", \"domain\": \"ui\", \"summary\": \"Wait for matching visible controls to appear/disappear, with a bounded deadline.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_call_status\", \"domain\": \"ui\", \"summary\": \"Recover a local UI action's durable receipt without executing it again.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scenes\", \"domain\": \"scenes\", \"summary\": \"List the open Mixar scene tabs: name, session id, state and which one is shown.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_new\", \"domain\": \"scenes\", \"summary\": \"Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_switch\", \"domain\": \"scenes\", \"summary\": \"Pin this connection to an existing scene tab by its session id from mixar_scenes and show it in the app.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_close\", \"domain\": \"scenes\", \"summary\": \"Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_projects\", \"domain\": \"scenes\", \"summary\": \"List the user's recent Mixar project files (name, folder, last modified, which is open) and whether the open file has unsaved changes.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_project_open\", \"domain\": \"scenes\", \"summary\": \"Open a recent project by its id from mixar_projects, replacing the open file, and pin this connection to its shown scene tab so later tools target it.\", \"read_only\": false, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "rules": 4,
+                      "scene": 10,
+                      "assets": 5,
+                      "moodboard": 5,
+                      "build": 4,
+                      "delivery": 5,
+                      "history": 4,
+                      "materials": 6,
+                      "verify": 6,
+                      "account": 5,
+                      "ui": 4,
+                      "scenes": 6
+                    },
+                    "tools": [
+                      {
+                        "name": "add_rule",
+                        "domain": "rules",
+                        "summary": "Save a user-requested standing preference.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "ancestors",
+                        "domain": "scene",
+                        "summary": "Return the parent chain from an object up to its top-level root.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "append_library_asset",
+                        "domain": "assets",
+                        "summary": "Append ONE library asset into the scene you are building in, already textured.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "arrange_moodboard_grid",
+                        "domain": "moodboard",
+                        "summary": "Reposition free moodboard images into a non-overlapping grid without scaling; inference-node media is never moved.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "children",
+                        "domain": "scene",
+                        "summary": "Return the direct children of ONE object in the Outliner hierarchy.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "crop_moodboard_image",
+                        "domain": "moodboard",
+                        "summary": "Crop part of a moodboard image (e.g.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "descendants",
+                        "domain": "scene",
+                        "summary": "Return all descendants in the full subtree under ONE object.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "describe_object",
+                        "domain": "scene",
+                        "summary": "Return one object's type, root, collection, parent, child count, and direct children.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "execute_bpy_script",
+                        "domain": "build",
+                        "summary": "Ask the user before running a Python script inside Mixar.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "export_asset",
+                        "domain": "delivery",
+                        "summary": "Ask the user before overwriting a file.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "export_moodboard_images",
+                        "domain": "delivery",
+                        "summary": "Ask the user before overwriting a file.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "export_scene",
+                        "domain": "delivery",
+                        "summary": "Ask the user before overwriting a file.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_object_details",
+                        "domain": "scene",
+                        "summary": "Fetch rich details for specific objects after choosing names from scene_overview or hierarchy traversal.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_operation",
+                        "domain": "history",
+                        "summary": "Fetch one operation record, including saved script content when available.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_paint_channels",
+                        "domain": "materials",
+                        "summary": "List the PBR channels on an object's Mixar Paint material: index, name (e.g.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "get_paint_layer_stack",
+                        "domain": "materials",
+                        "summary": "Inspect the layer indices, masks and visibility of existing Mixar Paint materials.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "import_terrain_asset",
+                        "domain": "assets",
+                        "summary": "Import ONE library asset into the scene you are building in.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_assembly",
+                        "domain": "scene",
+                        "summary": "Inspect a grouped asset as one assembly.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_geometry",
+                        "domain": "verify",
+                        "summary": "Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_mesh_seams",
+                        "domain": "verify",
+                        "summary": "Capture one mesh's marked seams in red on its isolated base mesh — visual evidence, not a verdict, and changes nothing.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_moodboard_image",
+                        "domain": "moodboard",
+                        "summary": "Open a moodboard image for direct judgment before prompting or reporting (videos: view_moodboard_video).",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_spatial_constraints",
+                        "domain": "verify",
+                        "summary": "Measure support, mounting or clearance between existing objects (1-16 constraints); changes nothing.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_uv_map",
+                        "domain": "verify",
+                        "summary": "See a mesh's actual UV layout with labelled islands and face IDs.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_library_assets",
+                        "domain": "assets",
+                        "summary": "List the user's trained library assets by library: {no_library, total, truncated, libraries: [{library, count, assets: [{name, type}]}]}.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_moodboard_images",
+                        "domain": "moodboard",
+                        "summary": "List Moodboard media with stable names, dimensions and media types.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_operations",
+                        "domain": "history",
+                        "summary": "List recent recorded operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_rules",
+                        "domain": "rules",
+                        "summary": "Read saved global/project rules, including disabled rules and stable IDs.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_scene_meshes",
+                        "domain": "scene",
+                        "summary": "Find stable object names for mesh jobs such as retopology, rigging, segmentation, texturing, part decomposition and UV.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_terrain_assets",
+                        "domain": "assets",
+                        "summary": "List the ready-made vegetation / rock assets this deployment can import.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "measure_groups",
+                        "domain": "build",
+                        "summary": "Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_call_status",
+                        "domain": "account",
+                        "summary": "Recover a prior MCP mutation receipt by call_id, without executing or charging again.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_credit_balance",
+                        "domain": "account",
+                        "summary": "Read your available Mixar credits and MCP charging policy.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_status",
+                        "domain": "account",
+                        "summary": "Check the connected Mixar desktop and selected scene routing.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_tool_catalog",
+                        "domain": "account",
+                        "summary": "Index of Mixar tools by domain (name, one-line summary, cost), filtered by domain and/or a name/description query.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_tool_quote",
+                        "domain": "account",
+                        "summary": "Read the current credit price for an available scene tool.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "move_groups",
+                        "domain": "build",
+                        "summary": "Move WHOLE groups rigidly (every root of the collection gets the same transform) and return their re-measured boxes.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operation_history_summary",
+                        "domain": "history",
+                        "summary": "Summarize recorded agent and manual user operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operations_for_object",
+                        "domain": "history",
+                        "summary": "List operations that created, modified, deleted, or affected an object.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "place_camera",
+                        "domain": "build",
+                        "summary": "Create, position and AIM a camera, and (by default) make it the render camera.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "remove_paint_layer",
+                        "domain": "materials",
+                        "summary": "Remove a layer from the paint layer stack.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "remove_rule",
+                        "domain": "rules",
+                        "summary": "Permanently delete the rule with this stable ID, only at the user's request.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_scene_image",
+                        "domain": "delivery",
+                        "summary": "Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_scene_video",
+                        "domain": "delivery",
+                        "summary": "Start rendering the scene's existing animation to MP4 with its camera, materials and lighting; the desktop adds the video to Moodboard when finished.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_viewport",
+                        "domain": "verify",
+                        "summary": "Capture the scene: image ref + object/bounds summary.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "roots",
+                        "domain": "scene",
+                        "summary": "Return the top-level objects in the scene graph.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "scene_hierarchy",
+                        "domain": "scene",
+                        "summary": "The ENTIRE outliner hierarchy in ONE call: every root object with its nested children (name + type per node, material names on meshes).",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "scene_overview",
+                        "domain": "scene",
+                        "summary": "Compact scene orientation.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "search_asset_library",
+                        "domain": "assets",
+                        "summary": "Search the user's own trained 3D asset library by appearance before modelling an object they may already own.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "set_layer_channel_override",
+                        "domain": "materials",
+                        "summary": "Set a uniform scalar value for one PBR channel on a Mixar Paint layer, replacing what that channel would otherwise compute.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "set_paint_layer_parameters",
+                        "domain": "materials",
+                        "summary": "Edit layer-level parameters in the Mixar Paint layer stack.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "toggle_layer_visibility",
+                        "domain": "materials",
+                        "summary": "Toggle the visibility of a layer on or off.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "update_rule",
+                        "domain": "rules",
+                        "summary": "Change only the requested fields of the saved rule with this ID.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "view_image",
+                        "domain": "verify",
+                        "summary": "Show stored Mixar images again: viewport captures, renders, Moodboard images and crops.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "view_moodboard_video",
+                        "domain": "moodboard",
+                        "summary": "Watch a Moodboard VIDEO (e.g.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_context",
+                        "domain": "ui",
+                        "summary": "Read UI readiness and current/bound scene.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_observe",
+                        "domain": "ui",
+                        "summary": "Inspect visible Mixar controls and regions.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_wait",
+                        "domain": "ui",
+                        "summary": "Wait for matching visible controls to appear/disappear, with a bounded deadline.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_call_status",
+                        "domain": "ui",
+                        "summary": "Recover a local UI action's durable receipt without executing it again.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scenes",
+                        "domain": "scenes",
+                        "summary": "List the open Mixar scene tabs: name, session id, state and which one is shown.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_new",
+                        "domain": "scenes",
+                        "summary": "Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_switch",
+                        "domain": "scenes",
+                        "summary": "Pin this connection to an existing scene tab by its session id from mixar_scenes and show it in the app.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_close",
+                        "domain": "scenes",
+                        "summary": "Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_projects",
+                        "domain": "scenes",
+                        "summary": "List the user's recent Mixar project files (name, folder, last modified, which is open) and whether the open file has unsaved changes.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_project_open",
+                        "domain": "scenes",
+                        "summary": "Open a recent project by its id from mixar_projects, replacing the open file, and pin this connection to its shown scene tab so later tools target it.",
+                        "read_only": false,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [
+              "mixar_ui_observe",
+              "mixar_ui_wait"
+            ],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "domain": "ui"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 4,
+              "result": {
+                "_meta": {
+                  "mixar/request-id": "d73b7b94-13bb-4c9f-8019-ad016f858d6d",
+                  "mixar/usage": {
+                    "call_id": "d73b7b94-13bb-4c9f-8019-ad016f858d6d",
+                    "status": "succeeded",
+                    "surface": "local_ui",
+                    "invocation_credits": 0,
+                    "credits_charged": 0
+                  }
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"ui\": 4}, \"tools\": [{\"name\": \"mixar_ui_context\", \"domain\": \"ui\", \"summary\": \"Read UI readiness and current/bound scene.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_observe\", \"domain\": \"ui\", \"summary\": \"Inspect visible Mixar controls and regions.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_wait\", \"domain\": \"ui\", \"summary\": \"Wait for matching visible controls to appear/disappear, with a bounded deadline.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_call_status\", \"domain\": \"ui\", \"summary\": \"Recover a local UI action's durable receipt without executing it again.\", \"read_only\": true, \"credits\": \"free.\"}]}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "ui": 4
+                    },
+                    "tools": [
+                      {
+                        "name": "mixar_ui_context",
+                        "domain": "ui",
+                        "summary": "Read UI readiness and current/bound scene.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_observe",
+                        "domain": "ui",
+                        "summary": "Inspect visible Mixar controls and regions.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_wait",
+                        "domain": "ui",
+                        "summary": "Wait for matching visible controls to appear/disappear, with a bounded deadline.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_call_status",
+                        "domain": "ui",
+                        "summary": "Recover a local UI action's durable receipt without executing it again.",
+                        "read_only": true,
+                        "credits": "free."
+                      }
+                    ]
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [
+              "mixar_ui_observe",
+              "mixar_ui_wait"
+            ],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "click"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 5,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "2c80e83e-89e1-44d1-9fe0-0a04e9e4316b",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "2c80e83e-89e1-44d1-9fe0-0a04e9e4316b"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "history"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 6,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "78b97949-71ad-4d8a-a8a9-0e2298d2fae0",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "78b97949-71ad-4d8a-a8a9-0e2298d2fae0"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"history\": 1, \"scenes\": 1}, \"tools\": [{\"name\": \"operation_history_summary\", \"domain\": \"history\", \"summary\": \"Summarize recorded agent and manual user operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_close\", \"domain\": \"scenes\", \"summary\": \"Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.\", \"read_only\": false, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "history": 1,
+                      "scenes": 1
+                    },
+                    "tools": [
+                      {
+                        "name": "operation_history_summary",
+                        "domain": "history",
+                        "summary": "Summarize recorded agent and manual user operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_close",
+                        "domain": "scenes",
+                        "summary": "Close a scene tab by its session id from mixar_scenes, like the Scenes drawer: its chat is archived to History, and if this connection was pinned to it, it is pinned to the tab now shown.",
+                        "read_only": false,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "observe"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 3,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "5a9efc21-3ba3-4268-a444-44076d9a1fd4",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "5a9efc21-3ba3-4268-a444-44076d9a1fd4"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"ui\": 1}, \"tools\": [{\"name\": \"mixar_ui_observe\", \"domain\": \"ui\", \"summary\": \"Inspect visible Mixar controls and regions.\", \"read_only\": true, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "ui": 1
+                    },
+                    "tools": [
+                      {
+                        "name": "mixar_ui_observe",
+                        "domain": "ui",
+                        "summary": "Inspect visible Mixar controls and regions.",
+                        "read_only": true,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [
+              "mixar_ui_observe"
+            ],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "ui"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 4,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "97874841-7993-49b3-b0af-b3428b0dc943",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "97874841-7993-49b3-b0af-b3428b0dc943"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"assets\": 3, \"build\": 2, \"verify\": 1, \"delivery\": 1, \"ui\": 4, \"scenes\": 1}, \"tools\": [{\"name\": \"append_library_asset\", \"domain\": \"assets\", \"summary\": \"Append ONE library asset into the scene you are building in, already textured.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"execute_bpy_script\", \"domain\": \"build\", \"summary\": \"Ask the user before running a Python script inside Mixar.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"import_terrain_asset\", \"domain\": \"assets\", \"summary\": \"Import ONE library asset into the scene you are building in.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"inspect_geometry\", \"domain\": \"verify\", \"summary\": \"Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"measure_groups\", \"domain\": \"build\", \"summary\": \"Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"render_scene_image\", \"domain\": \"delivery\", \"summary\": \"Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"search_asset_library\", \"domain\": \"assets\", \"summary\": \"Search the user's own trained 3D asset library by appearance before modelling an object they may already own.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_context\", \"domain\": \"ui\", \"summary\": \"Read UI readiness and current/bound scene.\", \"read_only\": false, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_observe\", \"domain\": \"ui\", \"summary\": \"Inspect visible Mixar controls and regions.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_wait\", \"domain\": \"ui\", \"summary\": \"Wait for matching visible controls to appear/disappear, with a bounded deadline.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_ui_call_status\", \"domain\": \"ui\", \"summary\": \"Recover a local UI action's durable receipt without executing it again.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"mixar_scene_new\", \"domain\": \"scenes\", \"summary\": \"Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.\", \"read_only\": false, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "assets": 3,
+                      "build": 2,
+                      "verify": 1,
+                      "delivery": 1,
+                      "ui": 4,
+                      "scenes": 1
+                    },
+                    "tools": [
+                      {
+                        "name": "append_library_asset",
+                        "domain": "assets",
+                        "summary": "Append ONE library asset into the scene you are building in, already textured.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "execute_bpy_script",
+                        "domain": "build",
+                        "summary": "Ask the user before running a Python script inside Mixar.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "import_terrain_asset",
+                        "domain": "assets",
+                        "summary": "Import ONE library asset into the scene you are building in.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "inspect_geometry",
+                        "domain": "verify",
+                        "summary": "Measure evaluated surfaces (1-16 pairs, changes nothing): rests_on for a part placed on a surface (FAILS when sunk into the support past tolerance_m, reported as penetration_m), contact for a fused...",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "measure_groups",
+                        "domain": "build",
+                        "summary": "Measure collections as rigid groups: each collection's root-object count and world axis-aligned bounding box in metres.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "render_scene_image",
+                        "domain": "delivery",
+                        "summary": "Start a user-requested scene image render; the desktop adds the packed PNG to Moodboard when finished.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "search_asset_library",
+                        "domain": "assets",
+                        "summary": "Search the user's own trained 3D asset library by appearance before modelling an object they may already own.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_context",
+                        "domain": "ui",
+                        "summary": "Read UI readiness and current/bound scene.",
+                        "read_only": false,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_observe",
+                        "domain": "ui",
+                        "summary": "Inspect visible Mixar controls and regions.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_wait",
+                        "domain": "ui",
+                        "summary": "Wait for matching visible controls to appear/disappear, with a bounded deadline.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_ui_call_status",
+                        "domain": "ui",
+                        "summary": "Recover a local UI action's durable receipt without executing it again.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "mixar_scene_new",
+                        "domain": "scenes",
+                        "summary": "Create a new Mixar scene tab exactly like the app's + New scene (camera, light, the current tab's render/unit/colour settings), show it, and pin this connection to it so later scene and UI tools target it.",
+                        "read_only": false,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [
+              "mixar_ui_observe",
+              "mixar_ui_wait"
+            ],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "interface"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 5,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "66648507-fff1-4568-bbf5-ea310789fa8d",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "66648507-fff1-4568-bbf5-ea310789fa8d"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "mixar_ui_act"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 6,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "944b93fa-5608-4dc4-b780-ae8b67325be4",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "944b93fa-5608-4dc4-b780-ae8b67325be4"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "query": "read_agent_history"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 7,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "674a4283-c035-450e-8ad7-c010ca8b7e4a",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "674a4283-c035-450e-8ad7-c010ca8b7e4a"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {}, \"tools\": [], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {},
+                    "tools": [],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          },
+          {
+            "request": {
+              "method": "tools/call",
+              "params": {
+                "name": "mixar_tool_catalog",
+                "arguments": {
+                  "domain": "history"
+                }
+              }
+            },
+            "response": {
+              "jsonrpc": "2.0",
+              "id": 8,
+              "result": {
+                "_meta": {
+                  "mixar/usage": {
+                    "call_id": "eb4082ad-b447-4617-a884-6509597d7885",
+                    "tool": "mixar_tool_catalog",
+                    "status": "succeeded",
+                    "credits_charged": 0,
+                    "credits_refunded": 0,
+                    "remaining_credits": 10000000,
+                    "invocation_credits": 0,
+                    "generation_credits": 0,
+                    "generation_billing": "included"
+                  },
+                  "mixar/request-id": "eb4082ad-b447-4617-a884-6509597d7885"
+                },
+                "content": [
+                  {
+                    "text": "{\"domains\": {\"history\": 4}, \"tools\": [{\"name\": \"get_operation\", \"domain\": \"history\", \"summary\": \"Fetch one operation record, including saved script content when available.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"list_operations\", \"domain\": \"history\", \"summary\": \"List recent recorded operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"operation_history_summary\", \"domain\": \"history\", \"summary\": \"Summarize recorded agent and manual user operations for the current scene.\", \"read_only\": true, \"credits\": \"free.\"}, {\"name\": \"operations_for_object\", \"domain\": \"history\", \"summary\": \"List operations that created, modified, deleted, or affected an object.\", \"read_only\": true, \"credits\": \"free.\"}], \"note\": \"Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport.\"}",
+                    "type": "text"
+                  }
+                ],
+                "isError": false,
+                "structuredContent": {
+                  "result": {
+                    "domains": {
+                      "history": 4
+                    },
+                    "tools": [
+                      {
+                        "name": "get_operation",
+                        "domain": "history",
+                        "summary": "Fetch one operation record, including saved script content when available.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "list_operations",
+                        "domain": "history",
+                        "summary": "List recent recorded operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operation_history_summary",
+                        "domain": "history",
+                        "summary": "Summarize recorded agent and manual user operations for the current scene.",
+                        "read_only": true,
+                        "credits": "free."
+                      },
+                      {
+                        "name": "operations_for_object",
+                        "domain": "history",
+                        "summary": "List operations that created, modified, deleted, or affected an object.",
+                        "read_only": true,
+                        "credits": "free."
+                      }
+                    ],
+                    "note": "Full input schemas are in tools/list. Inspect the scene, make changes, then verify with scene state and render_viewport."
+                  },
+                  "usage": {}
+                }
+              }
+            },
+            "ui_input_tools_named": [],
+            "read_agent_history_named": false
+          }
+        ],
+        "mixar_ui_observe_direct_call": {
+          "request": {
+            "method": "tools/call",
+            "params": {
+              "name": "mixar_ui_observe",
+              "arguments": {
+                "image": false,
+                "limit": 2
+              }
+            }
+          },
+          "response": {
+            "elided": "answered without error",
+            "chars": 3529
+          },
+          "refused": false,
+          "refusal_text": null
+        }
+      },
+      "only_listed_with_ui_control_on": [
+        "mixar_ui_observe",
+        "mixar_ui_wait"
+      ]
+    },
+    {
+      "finding": "3: read_agent_history could page a user's chats",
+      "listed_in_tools_list": {
+        "ui_control_on": false,
+        "ui_control_off": false
+      },
+      "named_by_any_mixar_tool_catalog_answer": false,
+      "catalog_calls_checked": [
+        {
+          "ui_control": "ui_on",
+          "arguments": {},
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "domain": "ui"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "query": "click"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "query": "history"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "query": "observe"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "query": "ui"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "query": "interface"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "query": "mixar_ui_act"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "query": "read_agent_history"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_on",
+          "arguments": {
+            "domain": "history"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {},
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "domain": "ui"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "query": "click"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "query": "history"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "query": "observe"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "query": "ui"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "query": "interface"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "query": "mixar_ui_act"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "query": "read_agent_history"
+          },
+          "read_agent_history_named": false
+        },
+        {
+          "ui_control": "ui_off",
+          "arguments": {
+            "domain": "history"
+          },
+          "read_agent_history_named": false
+        }
+      ],
+      "direct_calls": {
+        "ui_control_on": {
+          "request": {
+            "method": "tools/call",
+            "params": {
+              "name": "read_agent_history",
+              "arguments": {
+                "role": "user"
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 8,
+            "result": {
+              "_meta": {
+                "mixar/request-id": "b083a745-4cc2-4f54-9f63-eb4e94bc59d0",
+                "mixar/usage": {
+                  "call_id": "b083a745-4cc2-4f54-9f63-eb4e94bc59d0",
+                  "status": "failed",
+                  "credits_charged": 0
+                }
+              },
+              "content": [
+                {
+                  "text": "{\"result\": {\"error\": {\"code\": \"invalid_arguments\", \"message\": \"This tool is unavailable in the Claude scene connection.\"}}}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "result": {
+                  "error": {
+                    "code": "invalid_arguments",
+                    "message": "This tool is unavailable in the Claude scene connection."
+                  }
+                },
+                "usage": {}
+              }
+            }
+          },
+          "refused": true,
+          "refusal_text": "{\"result\": {\"error\": {\"code\": \"invalid_arguments\", \"message\": \"This tool is unavailable in the Claude scene connection.\"}}}"
+        },
+        "ui_control_off": {
+          "request": {
+            "method": "tools/call",
+            "params": {
+              "name": "read_agent_history",
+              "arguments": {
+                "role": "user"
+              }
+            }
+          },
+          "response": {
+            "jsonrpc": "2.0",
+            "id": 8,
+            "result": {
+              "_meta": {
+                "mixar/request-id": "490b0425-2ca4-4c49-b50b-9ce15cf3ca39",
+                "mixar/usage": {
+                  "call_id": "490b0425-2ca4-4c49-b50b-9ce15cf3ca39",
+                  "status": "failed",
+                  "credits_charged": 0
+                }
+              },
+              "content": [
+                {
+                  "text": "{\"result\": {\"error\": {\"code\": \"invalid_arguments\", \"message\": \"This tool is unavailable in the Claude scene connection.\"}}}",
+                  "type": "text"
+                }
+              ],
+              "isError": true,
+              "structuredContent": {
+                "result": {
+                  "error": {
+                    "code": "invalid_arguments",
+                    "message": "This tool is unavailable in the Claude scene connection."
+                  }
+                },
+                "usage": {}
+              }
+            }
+          },
+          "refused": true,
+          "refusal_text": "{\"result\": {\"error\": {\"code\": \"invalid_arguments\", \"message\": \"This tool is unavailable in the Claude scene connection.\"}}}"
+        }
+      }
+    }
+  ],
+  "mixar_backend_pr_2250": {
+    "pr": "https://github.com/Mixar-AI/mixar-backend/pull/2250",
+    "a_read_only_hint_of_image_capture_tools": {
+      "claude_scene_connection": {
+        "ui_on": {
+          "render_viewport": false,
+          "inspect_mesh_seams": false,
+          "inspect_uv_map": false,
+          "inspect_moodboard_image": false,
+          "view_moodboard_video": false,
+          "view_image": false
+        },
+        "ui_off": {
+          "render_viewport": false,
+          "inspect_mesh_seams": false,
+          "inspect_uv_map": false,
+          "inspect_moodboard_image": false,
+          "view_moodboard_video": false,
+          "view_image": false
+        }
+      },
+      "openai_per_operation_connection": {
+        "ui_on": {
+          "render_viewport": false,
+          "inspect_mesh_seams": false,
+          "inspect_uv_map": false,
+          "inspect_moodboard_image": false,
+          "view_moodboard_video": false,
+          "view_image": false
+        },
+        "ui_off": {
+          "render_viewport": false,
+          "inspect_mesh_seams": false,
+          "inspect_uv_map": false,
+          "inspect_moodboard_image": false,
+          "view_moodboard_video": false,
+          "view_image": false
+        }
+      }
+    },
+    "b_saved_project_read_only_inspections": {
+      "saved_project": "/tmp/e023/pr2250-claude.blend",
+      "setup": "capture service idle",
+      "method": "CONNECT-21's PROBE (scenarios/mcp_connector_modes_e2e.py) plus bpy.data.is_dirty, the saved .blend's SHA-256 and a hash of every file under the operation-history folder, read before and after each call.",
+      "idle_control_20s_no_calls": {
+        "changed_fields": [],
+        "before": {
+          "is_dirty": false,
+          "filepath": "/tmp/e023/pr2250-claude.blend",
+          "scenes": [
+            [
+              "Scene",
+              "4581b8f3-3ec2-4b14-a05a-a00cac4e6b5b",
+              "IDLE",
+              "",
+              "00ecf83893994d7ca6ddf768e230f6ec"
+            ]
+          ],
+          "shown": "Scene",
+          "objects": [
+            [
+              "Camera",
+              [
+                7.35889,
+                -6.92579,
+                4.95831
+              ]
+            ],
+            [
+              "Cube",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Light",
+              [
+                4.07625,
+                1.00545,
+                5.90386
+              ]
+            ],
+            [
+              "Review Support",
+              [
+                4.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "selected": [],
+          "undo_steps": 1,
+          "undo_cursor": 0,
+          "history_rows_shown_scene": 1,
+          "history_files": 1,
+          "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c",
+          "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3"
+        },
+        "after": {
+          "is_dirty": false,
+          "filepath": "/tmp/e023/pr2250-claude.blend",
+          "scenes": [
+            [
+              "Scene",
+              "4581b8f3-3ec2-4b14-a05a-a00cac4e6b5b",
+              "IDLE",
+              "",
+              "00ecf83893994d7ca6ddf768e230f6ec"
+            ]
+          ],
+          "shown": "Scene",
+          "objects": [
+            [
+              "Camera",
+              [
+                7.35889,
+                -6.92579,
+                4.95831
+              ]
+            ],
+            [
+              "Cube",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Light",
+              [
+                4.07625,
+                1.00545,
+                5.90386
+              ]
+            ],
+            [
+              "Review Support",
+              [
+                4.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "selected": [],
+          "undo_steps": 1,
+          "undo_cursor": 0,
+          "history_rows_shown_scene": 1,
+          "history_files": 1,
+          "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c",
+          "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3"
+        }
+      },
+      "calls": [
+        {
+          "tool": "scene_overview",
+          "arguments": {},
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"scene\": \"Scene\", \"active_object\": \"Cube\", \"mode\": \"OBJECT\", \"frame_current\": 1, \"frame_range\": [1, 250], \"camera\": \"Camera\", \"units\": {\"system\": \"METRIC\", \"scale\": 1.0}, \"selected_objects\": [], \"object_count\": 4, \"root_count\": 4, \"type_counts\": {\"MESH\": 2, \"LIGHT\": 1, \"CAMERA\": 1}, \"total_vertices",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "scene_hierarchy",
+          "arguments": {},
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"object_count\": 4, \"roots\": [{\"name\": \"Review Support\", \"type\": \"MESH\", \"mesh_users\": 1}, {\"name\": \"Cube\", \"type\": \"MESH\", \"mesh_users\": 1, \"materials\": [\"Material\"], \"material_slots\": [{\"index\": 0, \"material\": \"Material\", \"faces\": 6, \"has_paint_stack\": true}]}, {\"name\": \"Light\", \"type\": \"LIGHT\"}, ",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "get_object_details",
+          "arguments": {
+            "object_names": [
+              "Cube"
+            ]
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"objects\": [{\"name\": \"Cube\", \"type\": \"MESH\", \"location\": [0.0, 0.0, 0.0], \"rotation_euler\": [0.0, 0.0, 0.0], \"scale\": [1.0, 1.0, 1.0], \"visible\": true, \"bbox_center\": [0.0, 0.0, 0.0], \"bbox_size\": [2.0, 2.0, 2.0], \"bbox_min\": [-1.0, -1.0, -1.0], \"bbox_max\": [1.0, 1.0, 1.0], \"materials\": [\"Material\"",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "ancestors",
+          "arguments": {
+            "object_name": "Cube"
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"object\": \"Cube\", \"ancestors\": []}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "children",
+          "arguments": {
+            "object_name": "Cube"
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"object\": \"Cube\", \"children\": []}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "descendants",
+          "arguments": {
+            "object_name": "Cube"
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"object\": \"Cube\", \"descendant_count\": 0, \"descendants\": []}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "roots",
+          "arguments": {},
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"roots\": [\"Camera\", \"Cube\", \"Light\", \"Review Support\"]}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "describe_object",
+          "arguments": {
+            "object_name": "Cube"
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"object\": \"Cube\", \"type\": \"MESH\", \"root\": \"Cube\", \"collection\": \"Collection\", \"parent\": null, \"child_count\": 0, \"children\": []}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "list_scene_meshes",
+          "arguments": {},
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"success\": true, \"output\": \"__RESULT__{\\\"count\\\": 2, \\\"meshes\\\": [{\\\"name\\\": \\\"Review Support\\\", \\\"dimensions\\\": [2.0, 2.0, 2.0], \\\"faces\\\": 6, \\\"selected\\\": false, \\\"active\\\": false, \\\"looks_default\\\": false}, {\\\"name\\\": \\\"Cube\\\", \\\"dimensions\\\": [2.0, 2.0, 2.0], \\\"faces\\\": 6, \\\"selected\\\": false,",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "list_operations",
+          "arguments": {},
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"operations\": [{\"source\": \"USER\", \"kind\": \"operation\", \"category\": \"OTHER\", \"session_id\": \"00ecf83893994d7ca6ddf768e230f6ec\", \"instance_id\": \"\", \"request_id\": null, \"intent_key\": null, \"tool_name\": null, \"op_idname\": null, \"label\": \"User: manual edit Review Support\", \"params\": {}, \"success\": true, ",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "operation_history_summary",
+          "arguments": {},
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"total\": 1, \"by_source\": {\"USER\": 1}, \"by_kind\": {\"operation\": 1}, \"by_category\": {\"OTHER\": 1}, \"first_ts\": 1797016601.5991526, \"last_ts\": 1797016601.5991526, \"recent_labels\": [\"User: manual edit Review Support\"]}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "operations_for_object",
+          "arguments": {
+            "object_name": "Cube"
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"object\": \"Cube\", \"operations\": [], \"count\": 0}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "inspect_assembly",
+          "arguments": {
+            "name": "Cube"
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"found\": true, \"name\": \"Cube\", \"type\": \"MESH\", \"bbox_min\": [-1.0, -1.0, -1.0], \"bbox_max\": [1.0, 1.0, 1.0], \"bbox_size\": [2.0, 2.0, 2.0], \"child_count\": 0, \"descendant_count\": 0, \"mesh_descendant_count\": 0, \"children\": [], \"descendants_truncated\": false}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "inspect_geometry",
+          "arguments": {
+            "checks": [
+              {
+                "source": "Cube",
+                "target": "Review Support",
+                "relationship": "clearance"
+              }
+            ]
+          },
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"success\": true, \"passed\": true, \"checks\": [{\"source\": \"Cube\", \"target\": \"Review Support\", \"relationship\": \"clearance\", \"tolerance_m\": 0.005, \"min_distance_m\": 2.0, \"max_distance_m\": 4.123105525970459, \"sampled_vertices\": 8, \"source_vertices\": 8, \"surface_intersections\": false, \"containment\": false",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        },
+        {
+          "tool": "mixar_scenes",
+          "arguments": {},
+          "readOnlyHint": true,
+          "tool_error": false,
+          "answer_excerpt": "{\"result\": {\"scenes\": [{\"name\": \"Scene\", \"session\": \"4581b8f3-3ec2-4b14-a05a-a00cac4e6b5b\", \"state\": \"idle\", \"shown\": true, \"bound\": true}], \"bound_session\": \"4581b8f3-3ec2-4b14-a05a-a00cac4e6b5b\"}}",
+          "changed_fields": [],
+          "before": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          },
+          "after": {
+            "is_dirty": false,
+            "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3",
+            "undo_steps": 1,
+            "history_rows_shown_scene": 1,
+            "history_files": 1,
+            "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c"
+          }
+        }
+      ],
+      "start_to_end_10s_after_last_call": {
+        "changed_fields": [],
+        "end": {
+          "is_dirty": false,
+          "filepath": "/tmp/e023/pr2250-claude.blend",
+          "scenes": [
+            [
+              "Scene",
+              "4581b8f3-3ec2-4b14-a05a-a00cac4e6b5b",
+              "IDLE",
+              "",
+              "00ecf83893994d7ca6ddf768e230f6ec"
+            ]
+          ],
+          "shown": "Scene",
+          "objects": [
+            [
+              "Camera",
+              [
+                7.35889,
+                -6.92579,
+                4.95831
+              ]
+            ],
+            [
+              "Cube",
+              [
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              "Light",
+              [
+                4.07625,
+                1.00545,
+                5.90386
+              ]
+            ],
+            [
+              "Review Support",
+              [
+                4.0,
+                0.0,
+                1.0
+              ]
+            ]
+          ],
+          "selected": [],
+          "undo_steps": 1,
+          "undo_cursor": 0,
+          "history_rows_shown_scene": 1,
+          "history_files": 1,
+          "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c",
+          "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3"
+        }
+      },
+      "sink_mcp_tool_called_events_in_window": []
+    },
+    "b_state_changing_control": {
+      "note": "the same fingerprint around one state-changing call (execute_bpy_script adds an empty), so 'unchanged' for the reads is not vacuous",
+      "call": {
+        "request": {
+          "method": "tools/call",
+          "params": {
+            "name": "execute_bpy_script",
+            "arguments": {
+              "code": "import bpy\ne = bpy.data.objects.new('E023_EMPTY', None)\nbpy.context.scene.collection.objects.link(e)\nprint('added an empty')\n"
+            }
+          }
+        },
+        "response": {
+          "jsonrpc": "2.0",
+          "id": 9,
+          "result": {
+            "_meta": {
+              "mixar/usage": {
+                "call_id": "1bd6ea9d-ecbb-47fe-9903-974c4739f1bf",
+                "tool": "execute_bpy_script",
+                "status": "succeeded",
+                "credits_charged": 0,
+                "credits_refunded": 0,
+                "remaining_credits": 10000000,
+                "invocation_credits": 0,
+                "generation_credits": 0,
+                "generation_billing": "included"
+              },
+              "mixar/request-id": "1bd6ea9d-ecbb-47fe-9903-974c4739f1bf"
+            },
+            "content": [
+              {
+                "text": "{\"message\": \"OK. created_objects: ['E023_EMPTY'], output: added an empty\\n\", \"effects\": {\"created_objects\": [\"E023_EMPTY\"], \"modified_objects\": [], \"deleted_objects\": [], \"material_only\": false, \"geometry_budget\": {\"unique_faces\": 12, \"budget_faces\": 660841405, \"exceeded\": false, \"broken_instances\": 0, \"memory_bytes\": 260331462656}}, \"success\": true}",
+                "type": "text"
+              }
+            ],
+            "isError": false,
+            "structuredContent": {
+              "result": {
+                "message": "OK. created_objects: ['E023_EMPTY'], output: added an empty\n",
+                "effects": {
+                  "created_objects": [
+                    "E023_EMPTY"
+                  ],
+                  "modified_objects": [],
+                  "deleted_objects": [],
+                  "material_only": false,
+                  "geometry_budget": {
+                    "unique_faces": 12,
+                    "budget_faces": 660841405,
+                    "exceeded": false,
+                    "broken_instances": 0,
+                    "memory_bytes": 260331462656
+                  }
+                },
+                "success": true
+              },
+              "usage": {}
+            }
+          }
+        }
+      },
+      "changed_fields": [
+        "is_dirty",
+        "objects",
+        "undo_steps",
+        "undo_cursor",
+        "history_rows_shown_scene",
+        "history_files",
+        "history_files_sha256"
+      ],
+      "before": {
+        "is_dirty": false,
+        "filepath": "/tmp/e023/pr2250-claude.blend",
+        "scenes": [
+          [
+            "Scene",
+            "4581b8f3-3ec2-4b14-a05a-a00cac4e6b5b",
+            "IDLE",
+            "",
+            "00ecf83893994d7ca6ddf768e230f6ec"
+          ]
+        ],
+        "shown": "Scene",
+        "objects": [
+          [
+            "Camera",
+            [
+              7.35889,
+              -6.92579,
+              4.95831
+            ]
+          ],
+          [
+            "Cube",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Light",
+            [
+              4.07625,
+              1.00545,
+              5.90386
+            ]
+          ],
+          [
+            "Review Support",
+            [
+              4.0,
+              0.0,
+              1.0
+            ]
+          ]
+        ],
+        "selected": [],
+        "undo_steps": 1,
+        "undo_cursor": 0,
+        "history_rows_shown_scene": 1,
+        "history_files": 1,
+        "history_files_sha256": "1a7588a966ee02f075f020bed7184113c69d23a15c7a495d342f97f7761eb41c",
+        "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3"
+      },
+      "after": {
+        "is_dirty": true,
+        "filepath": "/tmp/e023/pr2250-claude.blend",
+        "scenes": [
+          [
+            "Scene",
+            "4581b8f3-3ec2-4b14-a05a-a00cac4e6b5b",
+            "IDLE",
+            "",
+            "00ecf83893994d7ca6ddf768e230f6ec"
+          ]
+        ],
+        "shown": "Scene",
+        "objects": [
+          [
+            "Camera",
+            [
+              7.35889,
+              -6.92579,
+              4.95831
+            ]
+          ],
+          [
+            "Cube",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "E023_EMPTY",
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            "Light",
+            [
+              4.07625,
+              1.00545,
+              5.90386
+            ]
+          ],
+          [
+            "Review Support",
+            [
+              4.0,
+              0.0,
+              1.0
+            ]
+          ]
+        ],
+        "selected": [],
+        "undo_steps": 2,
+        "undo_cursor": 1,
+        "history_rows_shown_scene": 3,
+        "history_files": 2,
+        "history_files_sha256": "4e42c85e2c80cfee066b1109f125de1ba420ef79f288b71f7458535ae7906509",
+        "saved_file_sha256": "acbead87f4a55fad6638b65b1790d7310060eb5a650294d973f32129322b74c3"
+      }
+    }
+  }
+}
