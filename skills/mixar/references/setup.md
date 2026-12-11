@@ -4,7 +4,7 @@ Installation, MCP availability and scene readiness are separate states. Check ea
 
 ## 1. Install Mixar
 
-Download Mixar Desktop 4.5.7 or later from https://www.mixar.app and open it once.
+Download Mixar Desktop 4.5.10 or later from https://www.mixar.app and open it once.
 
 - macOS: move `Mixar.app` to `/Applications` or `~/Applications`.
 - Windows: run Mixar's installer, then open Mixar once so it writes `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd`.

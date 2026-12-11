@@ -33,7 +33,7 @@ If a Mixar call fails twice in a row, stop retrying it. Use `mixar_status` to ch
 
 ## Before working
 
-1. For a connection check or a request to leave the project untouched, use `mixar_status` and `mixar_scenes` to report connection state and tab names. With interface control enabled and `mixar_ui_observe` available in the connected host, use it with `image: false` for visible UI details. On Mixar 4.5.7 deeper scene inspections can mark the project dirty or add history, and image tools can store references even when marked read-only. If those tools are needed for an inspection-only request, explain the side effects and wait for permission before using them.
+1. For a connection check or a request to leave the project untouched, use `mixar_status` and `mixar_scenes` to report connection state and tab names. With interface control enabled and `mixar_ui_observe` available in the connected host, use it with `image: false` for visible UI details. Tools the connection marks read-only leave the project as it is. The image tools (viewport renders, seam and UV inspections, moodboard and image views) are not read-only because they can store image references. If they are needed for an inspection-only request, explain that and wait for permission before using them.
 2. For a requested edit, read the scene with `scene_overview`, then use `scene_hierarchy` or `get_object_details` for the objects involved. Check children, modifiers and shared materials before editing.
 3. Each connection works in one scene tab. Start separate work with `mixar_scene_new`. Use `mixar_scenes` and `mixar_scene_switch` to select an existing tab. Use `mixar_projects` and `mixar_project_open` to open a saved project.
 4. Ask before changing an existing project the user has not asked you to edit.
@@ -61,7 +61,7 @@ If a Mixar call fails twice in a row, stop retrying it. Use `mixar_status` to ch
 
 ## Mixar interface
 
-Use `mixar_ui_observe` and `mixar_ui_wait` only when the user has enabled **Let AI apps control Mixar’s interface** and the connected host lists the tool. On Mixar 4.5.7, a catalog search can still suggest disabled tools. If a Mixar step requires a click, tell the user which control to use.
+Use `mixar_ui_observe` and `mixar_ui_wait` only when the user has enabled **Let AI apps control Mixar’s interface** and the connected host lists the tool. If a Mixar step requires a click, tell the user which control to use.
 
 ## Security boundaries
 

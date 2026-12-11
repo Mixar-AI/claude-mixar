@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-12",
+  "package_version": "0.2.3",
+  "launcher": "scripts/mixar-mcp, scripts/mixar-mcp.cmd and .mcp.json are unchanged since 0.2.2; the captures started the launcher from 4c9c56f7e4ab2a87fbf472897861c22cff614f71.",
+  "desktop_version": "4.5.10",
+  "desktop_public_release": {
+    "repo": "Mixar-AI/mixar-app",
+    "tag": "v4.5.10",
+    "commit": "1819ca2e6355767f57670a9169d2c2a433afe21e",
+    "connector_source": "src/scripts/mixar/modules/mcp_bridge",
+    "connector_git_tree": "c67a4b13c3b705b578ff22d2a8d61ee2ebe0b8c6",
+    "tested_build_tree_identical": true
+  },
+  "backend_version": "3.3.24",
+  "backend_release_commit": "1641db2db419e542fc7d40bbb0776d3de4ec415c",
+  "production": {
+    "backend_health_version": "3.3.24",
+    "note": "No capture was taken through an installed production app for 0.2.3."
+  },
+  "isolated_qa": {
+    "platform": "Linux x86_64, GPU sandbox",
+    "harness_commit": "59fb1c777e405e7efe89552fbefcd44c82d67a90",
+    "runtime": "Mixar built from the 4.5.10 release branch at its release tag, with a disposable PostgreSQL/Redis backend running main at 3.3.24. Analytics were forwarded to a local sink in place of PostHog.",
+    "client_info": "claude-code 2.1.0 (assumed; earlier evidence records none)",
+    "ui_off": {
+      "tools": 62,
+      "queue_tools": 0,
+      "read_only_tools": 32,
+      "ui_observe_listed": false,
+      "ui_wait_listed": false,
+      "ui_act_listed": false,
+      "ui_tools_suggested_by_catalog": false,
+      "ui_observe_refused": true,
+      "tools_list_sha256": "0fb36ce643f670a8fc8489e5a57ab853aced6df5fae967b64c29c73708dd340b"
+    },
+    "ui_on": {
+      "tools": 64,
+      "queue_tools": 0,
+      "read_only_tools": 34,
+      "ui_observe_listed": true,
+      "ui_wait_listed": true,
+      "ui_act_listed": false,
+      "tools_list_sha256": "b90c37c907e873110fc78034f83ce08f6735417f7403f2e31be97e518dfa09ba"
+    },
+    "read_agent_history": {
+      "listed": false,
+      "named_by_catalog": false,
+      "direct_call": "refused: This tool is unavailable in the Claude scene connection."
+    },
+    "image_capture_tools_read_only_hint": false,
+    "saved_project_inspections": {
+      "read_only_calls": 15,
+      "dirty_flag_changed": false,
+      "saved_file_hash_changed": false,
+      "operation_history_changed": false,
+      "control": "one execute_bpy_script call changed all three"
+    },
+    "analytics": {
+      "read_only_and_refused_calls_events": 0,
+      "execute_bpy_script_events": 1
+    },
+    "not_run": "Generation refusals and the scene edit replay from 0.2.2 were not repeated. Cowork and native macOS/Windows host runs on 0.2.3 are outstanding."
+  }
+}
