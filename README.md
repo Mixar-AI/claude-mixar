@@ -1,6 +1,6 @@
 # Mixar for Claude
 
-Connect Claude to the scene open in the Mixar desktop app. Inspect objects, model with Python, edit shader nodes and armatures, render previews, and export assets for Unity, Unreal or Godot. Python scripts run inside Mixar with your account’s privileges. Claude asks before running a script, overwriting a file or spending Mixar credits.
+Requires the Mixar desktop app (4.5.10 or later), installed and signed in. Connect Claude to the scene open in Mixar. Inspect objects, model with Python, edit shader nodes and armatures, render previews, and export assets for Unity, Unreal or Godot. Python scripts run inside Mixar with your account’s privileges. Claude asks before running a script, overwriting a file or spending Mixar credits.
 
 The plugin has two parts:
 
@@ -35,27 +35,145 @@ If you added Mixar to Claude Code by hand before, remove that entry (`claude mcp
 - "Export the crate for Godot as a GLB to my Downloads folder and tell me whether the export verification passed."
 - "Inspect the crate’s UV map and tell me which faces need attention."
 
-## What Claude can do with it
+## Tools
 
-| Area | Tools |
-|------|-------|
-| Readiness | `mixar_status`, `mixar_ui_context` |
-| Read the scene | `scene_overview`, `scene_hierarchy`, `get_object_details`, `inspect_geometry` |
-| Build | `execute_bpy_script`, `move_groups`, `place_camera` |
-| Assets and materials | `search_asset_library`, `list_terrain_assets`, `get_paint_layer_stack`, `set_paint_layer_parameters` |
-| Verify | `render_viewport`, `view_image`, `inspect_uv_map`, `inspect_mesh_seams` |
-| Deliver | `export_scene` (`unreal`, `unity`, `godot`, `web`, `ar` and `print` presets), `export_asset`, `render_scene_image`, `render_scene_video` |
-| Scene tabs and projects | `mixar_scene_new`, `mixar_scenes`, `mixar_scene_switch`, `mixar_scene_close`, `mixar_projects`, `mixar_project_open` |
-| Account | `mixar_credit_balance`, `mixar_tool_quote` |
+Mixar Desktop 4.5.10 lists these 64 tools on this connection (62 when interface control is off). The list comes from the running Mixar app and is updated here with each Mixar release; [docs/qa/0.2.3/tools-list.json](docs/qa/0.2.3/tools-list.json) is the full response, with each tool's schema and annotations.
 
-The live tool list comes from the running Mixar app and can change between Mixar releases. On 4.5.10, tools marked read-only leave the project as it is. Image captures are not marked read-only because they can store references, so the plugin asks before using them on a request to leave the project untouched.
+- **Runs code:** only `execute_bpy_script` runs code that Claude writes. Every other tool runs Mixar's own built-in code.
+- **Changes the project:** "No" tools are marked read-only and leave the project as it is. Image tools are not marked read-only because they can store an image reference, so Claude asks before using them on a request to leave the project untouched.
+- **AI generation:** no tool on this connection starts AI generation. See below.
+
+### Connection and account
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `mixar_status` | Check that Mixar is open, signed in and connected, and which scene tab this connection uses. | No | No |
+| `mixar_ui_context` | Show whether Mixar's interface is ready, and choose which running Mixar app and scene tab this connection uses. | Only which app and tab this connection uses | No |
+| `mixar_ui_observe` | Read the visible Mixar controls and regions. Listed only when **Let AI apps control Mixar’s interface** is on. | No | No |
+| `mixar_ui_wait` | Wait for a visible control to appear or disappear. Listed only when interface control is on. | No | No |
+| `mixar_ui_call_status` | Check the result of an earlier interface action without repeating it. | No | No |
+| `mixar_call_status` | Check the result of an earlier tool call without repeating it or charging again. | No | No |
+| `mixar_tool_catalog` | List the tools on this connection with a one-line summary and price. | No | No |
+| `mixar_credit_balance` | Show the account's Mixar credit balance. | No | No |
+| `mixar_tool_quote` | Show the credit price of a tool on this connection. | No | No |
+
+### Scene tabs and projects
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `mixar_scenes` | List the open scene tabs. | No | No |
+| `mixar_scene_new` | Open a new scene tab and work in it. | Yes: adds a tab | No |
+| `mixar_scene_switch` | Switch this connection to another open scene tab and show it. | Only which tab is shown | No |
+| `mixar_scene_close` | Close a scene tab. Its chat moves to History. | Yes | No |
+| `mixar_projects` | List recent project files and whether the open file has unsaved changes. | No | No |
+| `mixar_project_open` | Open a recent project in place of the open file. | Yes | No |
+
+### Read the scene
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `scene_overview` | Summarise the open scene: objects, camera, units and sizes. | No | No |
+| `scene_hierarchy` | List every object with its children and materials. | No | No |
+| `roots` | List the top-level objects. | No | No |
+| `children` | List one object's direct children. | No | No |
+| `descendants` | List everything under one object. | No | No |
+| `ancestors` | List an object's parent chain. | No | No |
+| `describe_object` | Describe one object: type, collection, parent and children. | No | No |
+| `get_object_details` | Show named objects' bounds, transforms, mesh statistics, materials, modifiers and other details. | No | No |
+| `list_scene_meshes` | List mesh objects by their stable names. | No | No |
+| `inspect_assembly` | Inspect a grouped asset as one assembly. | No | No |
+| `measure_groups` | Measure collections: object count and bounding box in metres. | No | No |
+
+### Check and look
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `inspect_geometry` | Measure contact, resting and clearance between objects. | No | No |
+| `inspect_spatial_constraints` | Check support, mounting or clearance between existing objects. | No | No |
+| `render_viewport` | Capture an image of the scene for checking. | Stores an image reference | No |
+| `view_image` | Show stored captures, renders and Moodboard images again. | Stores an image reference | No |
+| `inspect_uv_map` | Show a mesh's UV layout as an image. | Stores an image reference | No |
+| `inspect_mesh_seams` | Show a mesh's UV seams as an image. | Stores an image reference | No |
+
+### Build and edit
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `execute_bpy_script` | Run a Python script that Claude writes inside Mixar to build or change the scene. See [What the plugin runs, sends and fetches](#what-the-plugin-runs-sends-and-fetches) for what the script can reach. | Yes | **Yes: Python that Claude writes** |
+| `move_groups` | Move whole collections together. | Yes | No |
+| `place_camera` | Create, position and aim a camera, and make it the render camera. | Yes | No |
+
+### Assets
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `search_asset_library` | Search the user's own 3D asset library by appearance. | No | No |
+| `list_library_assets` | List the user's library assets. | No | No |
+| `append_library_asset` | Add one library asset to the scene. | Yes | No |
+| `list_terrain_assets` | List ready-made vegetation and rock assets. | No | No |
+| `import_terrain_asset` | Add one vegetation or rock asset to the scene. | Yes | No |
+
+### Paint materials
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `get_paint_channels` | List the channels (base colour, roughness and so on) of an object's paint material. | No | No |
+| `get_paint_layer_stack` | List an object's paint layers, masks and visibility. | No | No |
+| `set_paint_layer_parameters` | Change a paint layer's settings. | Yes | No |
+| `set_layer_channel_override` | Set one channel of a paint layer to a fixed value. | Yes | No |
+| `toggle_layer_visibility` | Show or hide a paint layer. | Yes | No |
+| `remove_paint_layer` | Remove a paint layer. | Yes | No |
+
+### Moodboard
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `list_moodboard_images` | List Moodboard images and videos. | No | No |
+| `inspect_moodboard_image` | Open a Moodboard image to look at it. | Stores an image reference | No |
+| `view_moodboard_video` | Watch a Moodboard video. | Stores an image reference | No |
+| `crop_moodboard_image` | Crop part of a Moodboard image into a new image. | Yes | No |
+| `arrange_moodboard_grid` | Arrange Moodboard images in a grid. | Yes | No |
+| `export_moodboard_images` | Save Moodboard images to files on your computer. | Writes files | No |
+
+### Render and export
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `render_scene_image` | Render a still image with Mixar's renderer. It appears in Moodboard. | Yes | No |
+| `render_scene_video` | Render the scene's animation to an MP4 video. It appears in Moodboard. | Yes | No |
+| `export_scene` | Export the scene to a file for Unreal, Unity, Godot, the web, AR or 3D printing. | Writes a file | No |
+| `export_asset` | Export an asset package: mesh, textures and a manifest. | Writes files | No |
+
+### Operation history
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `list_operations` | List recent recorded operations in the scene. | No | No |
+| `get_operation` | Show one recorded operation, including its script when saved. | No | No |
+| `operations_for_object` | List the operations that affected an object. | No | No |
+| `operation_history_summary` | Summarise the agent and manual operations in the scene. | No | No |
+
+### Saved preferences
+
+| Tool | What it does | Changes the project | Runs code |
+|------|--------------|---------------------|-----------|
+| `list_rules` | List the user's saved preferences. | No | No |
+| `add_rule` | Save a standing preference the user asks for. | Yes: saved preferences | No |
+| `update_rule` | Change a saved preference. | Yes: saved preferences | No |
+| `remove_rule` | Delete a saved preference. | Yes: saved preferences | No |
 
 ## What the plugin runs, sends and fetches
 
 Read this before installing.
 
 - **Runs a program from the installed Mixar app.** `scripts/mixar-mcp` is a short shell script that runs `~/.mixar/connector/mixar-mcp`, a launcher the Mixar desktop app writes for the current user. On Windows, `scripts/mixar-mcp.cmd` runs `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd`. That launcher runs Mixar's bundled MCP server on Mixar's embedded Python. The plugin itself contains no compiled code, installs no packages and downloads nothing.
-- **Runs Python inside Mixar.** `execute_bpy_script` and other scene tools run Python in the Mixar process with your user account's privileges. Mixar blocks some modules in these scripts, but a loopback connection is not a security sandbox.
+- **Runs Python that Claude writes, inside Mixar.** `execute_bpy_script` is the only tool that runs code Claude writes. It is marked destructive, and Claude asks before each script. Claude Code's permission prompts stay on: the plugin approves nothing for you. The script runs in the Mixar process with your user account's privileges. It can:
+  - read and change the open scene;
+  - read any file your account can read;
+  - save and export files through Blender's operators (its own `open()` writes only to the temporary folder);
+  - download from Amazon S3 and Cloudflare R2 addresses.
+
+  It cannot start programs, use the shell, import `os`, `sys`, `subprocess` or `socket`, or open other network connections. These checks are Mixar's own; a loopback connection is not a security sandbox. The script, its printed output and its results go to Mixar's backend as described under Privacy Policy below.
 - **Can start Mixar.** A tool call made while Mixar is closed may open the installed Mixar app, and Mixar stays open after Claude exits. Listing tools never starts Mixar.
 - **Talks to Mixar over loopback, and Mixar talks to its backend.** The launcher connects to the desktop app on `127.0.0.1` with a per-launch token. The desktop app forwards tool calls to Mixar's backend (`api.mixar.app`) under your signed-in account.
 - **AI generation is disabled for Claude.** The required mode excludes AI jobs for models, textures, materials, rigs, images and video, including jobs requested by scene scripts. Existing assets, procedural scene edits and native still or animation renders are supported.
@@ -85,7 +203,7 @@ This plugin is an adapter: it stores no data and sends nothing itself. Everythin
 
 | Platform | Status | Launcher the plugin starts |
 |----------|--------|----------------------------|
-| macOS | 0.2.2 connected to the public 4.5.7 release. 0.2.3 has not been run on a Mac host. See [verification](VERIFICATION.md) | `~/.mixar/connector/mixar-mcp` |
+| macOS | 0.2.2 connected to the public 4.5.7 release. 0.2.3 and 0.2.4 have not been run on a Mac host. See [verification](VERIFICATION.md) | `~/.mixar/connector/mixar-mcp` |
 | Linux | 0.2.3 launcher verified against the 4.5.10 release in a QA sandbox. See [verification](VERIFICATION.md) | `~/.mixar/connector/mixar-mcp` (written when Mixar first runs) |
 | Windows | Version 0.2.0 launcher verified in native cmd.exe. The November 12 end-to-end run used the earlier plugin | `%USERPROFILE%\.mixar\connector\mixar-mcp.cmd` |
 
