@@ -2,8 +2,8 @@
   "name": "mixar",
   "displayName": "Mixar",
   "icon": "./assets/icon.png",
-  "version": "0.2.3",
-  "description": "Build, inspect, render and export 3D scenes in Mixar Desktop 4.5.10 or later. Sign in and turn on Connect MCP. The plugin runs Python inside Mixar with your account’s privileges. Claude asks before running a script, overwriting a file or spending Mixar credits.",
+  "version": "0.2.4",
+  "description": "Requires the Mixar desktop app (4.5.10 or later), installed, signed in and with Connect MCP turned on. Build, inspect, render and export 3D scenes in Mixar. The plugin runs Python that Claude writes inside Mixar with your account’s privileges: it can read and change the open scene, read files your account can read, save and export files, and download from Amazon S3 and Cloudflare R2 addresses. It cannot start programs or open other network connections. Claude asks before running a script, overwriting a file or spending Mixar credits.",
   "author": {
     "name": "Mixar",
     "email": "support@mixar.app",
